@@ -101,6 +101,7 @@ run_queue() {
           echo "[gpu $gpu] $i/$total finished: $(grep '^mse:' "$log" | tail -1)"
         else
           echo "[gpu $gpu] $i/$total FAILED, see $log"
+          echo "    $(grep -v '^\s*$' "$log" | tail -1)"
         fi
       done < "$jobfile"
     ) &

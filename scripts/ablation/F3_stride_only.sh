@@ -7,7 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 ABL_NAME=F3_stride_only
 MODEL=SVPNet
 SKIP_DATASETS="ILI electricity"
-SKIP_REASON="ILI has stride 0 (nothing left to attend to); electricity has local_window 1, same as D_ours"
+SKIP_REASON="it already uses local_window 1, so turning the local part off gives D_ours"
 
 ablation_args() {
   local_window=0
