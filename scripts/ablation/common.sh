@@ -41,6 +41,8 @@ dataset_config() {
   esac
   # patch size of the single-patch rows (A, B, C1, D1): SINGLE_PATCH, else the finest patch of the dataset
   single_patch=${SINGLE_PATCH:-${patch_size%%,*}}
+  # the coarsest patch of the dataset, used by D2_ours_largest_patch
+  largest_patch=${patch_size##*, }
 }
 
 # Dropout per horizon (ILI uses 0.4 for the short horizons, as in scripts/ILI.sh)

@@ -24,6 +24,7 @@ Each run writes a log to `logs/ablation/<ablation>/<data>_sl<lookback>_pl<horizo
 | `C1_mtpnet_nodec_single` | Same as C, on one patch | single |
 | `D_ours` | Full model (SVPNet) | multi |
 | `D1_ours_single_patch` | Full model, on one patch | single |
+| `D2_ours_largest_patch` | Full model, on the largest patch only | single (largest) |
 
 The single-patch rows all use the same patch size: `SINGLE_PATCH`, or else the finest patch of the dataset (ETTh1: 24, the same as Dozerformer).
 
