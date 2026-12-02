@@ -8,6 +8,7 @@
 #   SINGLE_PATCH=24   patch size of the single-patch rows (A, B, C1, D1), default: finest patch of each dataset
 #   RESUME=1          1 skips jobs whose log already holds a test result, 0 reruns everything
 #   LOG_ROOT=...      where logs go, default logs/ablation
+#   PYTHON=...        python to run with, default: python, else python3 (an alias in your shell is not seen here)
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT_DIR" || exit 1
@@ -19,6 +20,7 @@ DATASETS=${DATASETS:-$ABLATION_DATASETS}
 SEEDS=${SEEDS:-"2023"}
 RESUME=${RESUME:-1}
 LOG_ROOT=${LOG_ROOT:-"$ROOT_DIR/logs/ablation"}
+PYTHON=${PYTHON:-$(command -v python || command -v python3)}
 
 # Per-dataset settings of the full model, copied from scripts/<dataset>.sh
 dataset_config() {
@@ -82,6 +84,12 @@ run_queue() {
   local qdir="$LOG_ROOT/.queue_$(date +%Y%m%d_%H%M%S)_$$"
   mkdir -p "$qdir"
   local total; total=$(wc -l < "$jobfile" | tr -d ' ')
+  # stop once here instead of failing every job
+  if [ -z "$PYTHON" ] || ! "$PYTHON" -c "import torch" 2>/dev/null; then
+    echo "no python with torch found (PYTHON='$PYTHON'). Activate your environment or set PYTHON=/path/to/python"
+    return 1
+  fi
+  echo "python: $PYTHON"
   echo "$total jobs on GPUs: $GPUS (logs in $LOG_ROOT)"
 
   local pids=()
@@ -97,7 +105,7 @@ run_queue() {
         fi
         mkdir -p "$(dirname "$log")"
         echo "[gpu $gpu] $i/$total start: $log"
-        if eval "python -u run.py $args --gpu $gpu" > "$log" 2>&1; then
+        if eval "\"\$PYTHON\" -u run.py $args --gpu $gpu" > "$log" 2>&1; then
           echo "[gpu $gpu] $i/$total finished: $(grep '^mse:' "$log" | tail -1)"
         else
           echo "[gpu $gpu] $i/$total FAILED, see $log"
