@@ -17,6 +17,8 @@ class SVPNet_Encoder(nn.Module):
         self.in_channel = configs.data_dim
 
         self.H_depth = len(self.patch_size)
+        # 1 feeds each scale the output of the previous (finer) scale, 0 encodes every scale on its own
+        self.scale_fusion = bool(configs.scale_fusion)
 
         self.encoder_blocks = nn.ModuleList()
         self.encoder_val_embeddings = nn.ModuleList()
@@ -32,17 +34,27 @@ class SVPNet_Encoder(nn.Module):
 
             self.encoder_segments.append(TS_Segment(configs.seq_len, H_patch_size))
 
+            # attn_type 'dozer' is the sparse local + stride attention, 'full' is plain attention (MTPNet ablation)
+            def make_attention(seg_num=self.encoder_segments[i].seg_num, d_model_lvl=d_model_lvl):
+                if configs.attn_type == 'full':
+                    return AttentionLayer(
+                        FullAttention(False, attention_dropout=configs.dropout,
+                                      output_attention=configs.output_attention),
+                        d_model_lvl,
+                        configs.n_heads)
+                return DozerAttentionLayer(
+                    DozerAttention(configs.local_window, configs.stride,
+                                   configs.vary_len, seg_num,
+                                   False,
+                                   attention_dropout=configs.dropout,
+                                   output_attention=configs.output_attention),
+                    d_model_lvl,
+                    configs.n_heads)
+
             self.encoder_blocks.append(
                 Encoder(
                     [EncoderLayer(
-                        DozerAttentionLayer(
-                            DozerAttention(configs.local_window, configs.stride,
-                                                           configs.vary_len, self.encoder_segments[i].seg_num,
-                                                           False,
-                                                           attention_dropout=configs.dropout,
-                                                           output_attention=configs.output_attention),
-                            d_model_lvl,
-                            configs.n_heads),
+                        make_attention(),
                         d_model=d_model_lvl,
                         d_ff=dff_lvl,
                         dropout=configs.dropout,
@@ -51,22 +63,6 @@ class SVPNet_Encoder(nn.Module):
                     ],
                     norm_layer=None
                 ))
-
-                # Encoder(
-                #     [EncoderLayer(
-                #         AttentionLayer(
-                #             FullAttention(False, attention_dropout=configs.dropout,
-                #                           output_attention=configs.output_attention),
-                #             d_model_lvl,
-                #             configs.n_heads),
-                #         d_model=d_model_lvl,
-                #         d_ff=dff_lvl,
-                #         dropout=configs.dropout,
-                #         activation=configs.activation
-                #     ) for l in range(configs.encoder_depth)
-                #     ],
-                #     norm_layer=None
-                # ))
 
             self.encoder_val_embeddings.append(DI_embedding(H_patch_size, configs.embed_dim, configs.dropout))
 
@@ -78,7 +74,7 @@ class SVPNet_Encoder(nn.Module):
                                                                     )))
             self.encoder_pre_norms.append(nn.LayerNorm(d_model_lvl))
             self.encoder_norms.append(nn.LayerNorm(d_model_lvl))
-            if i > 0:
+            if i > 0 and self.scale_fusion:
                 self.encoder_feat_fuse.append(nn.Conv2d(in_channels=2*configs.embed_dim,
                                                 out_channels=configs.embed_dim,
                                                 kernel_size=(1, 1)))
@@ -90,7 +86,7 @@ class SVPNet_Encoder(nn.Module):
             patches = self.encoder_val_embeddings[i](rearrange(x_enc, 'b seq_len ts_d -> b 1 seq_len ts_d'))
             identity = patches
 
-            if i > 0:
+            if i > 0 and self.scale_fusion:
                 encoder_output_pre_layer = self.encoder_segments[i - 1].concat(encoder_outputs[i - 1])
                 patches = self.encoder_feat_fuse[i - 1](torch.cat((patches, encoder_output_pre_layer), 1))
             # Segment

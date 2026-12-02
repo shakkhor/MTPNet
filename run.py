@@ -71,6 +71,16 @@ def main():
     parser.add_argument('--variate_pos_embed', type=int, default=1,
                         help='1 adds a learnable positional encoding to the variate attention tokens, 0 turns it off')
 
+    # Ablation switches (SVPNet), all on by default so the full model is unchanged
+    parser.add_argument('--use_variate_mixer', type=int, default=1, help='1 runs the cross-variate attention, 0 skips it')
+    parser.add_argument('--attn_type', type=str, default='dozer', choices=['dozer', 'full'],
+                        help='temporal attention in the encoder: dozer (sparse local + stride) or full')
+    parser.add_argument('--scale_fusion', type=int, default=1,
+                        help='1 feeds each scale the output of the previous scale, 0 encodes every scale on its own')
+    parser.add_argument('--use_decomp', type=int, default=1, help='1 splits the input into trend and seasonal, 0 uses one branch')
+    parser.add_argument('--use_revin', type=int, default=1, help='1 uses RevIN instance normalization, 0 turns it off')
+    parser.add_argument('--des', type=str, default='', help='run tag added to the setting name, keeps ablation runs apart')
+
 
     args = parser.parse_args()
 
@@ -195,7 +205,7 @@ def get_settings(args: Namespace) -> str:
         1,
         args.local_window,
         args.stride,
-        args.seed)
+        args.seed) + ('_' + args.des if args.des else '')
 
 
 if __name__ == "__main__":

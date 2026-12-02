@@ -2,7 +2,7 @@ from data.data_provider import data_provider
 from exp.exp_basic import Exp_Basic
 from utils.tools import EarlyStopping, visual, process_one_batch
 from utils.metrics import metric
-from models import SVPNet, SVPNet_Linear, Dozerformer, Dozerformer_Linear
+from models import SVPNet, SVPNet_Linear, Dozerformer, Dozerformer_Linear, Dozerformer_NoDec
 
 import numpy as np
 import torch
@@ -33,6 +33,7 @@ class Exp_Main(Exp_Basic):
             'MTPNet_Linear': SVPNet_Linear,
             'Dozerformer': Dozerformer,
             'Dozerformer_Linear': Dozerformer_Linear,
+            'Dozerformer_NoDec': Dozerformer_NoDec,
         }
         model = model_dict[self.args.model].Model(self.args).float()
         if self.args.use_multi_gpu and self.args.use_gpu:
@@ -76,6 +77,10 @@ class Exp_Main(Exp_Basic):
             scaler = torch.cuda.amp.GradScaler()
         else:
             scaler = None
+        # cost of the run, reported in the test results
+        self.epoch_times = []
+        if self.args.use_gpu:
+            torch.cuda.reset_peak_memory_stats(self.device)
         for epoch in range(self.args.train_epochs):
             epoch_time = time.time()
             self.model.train()
@@ -98,6 +103,7 @@ class Exp_Main(Exp_Basic):
                     optimizer.step()
 
 
+            self.epoch_times.append(time.time() - epoch_time)
             train_loss = np.average(train_loss)
 
             # Run validation and test
@@ -180,18 +186,21 @@ class Exp_Main(Exp_Basic):
             os.makedirs(folder_path)
 
         mae, mse, rmse, mape, mspe, corr = metric(preds, trues)
+        cost = self._cost()
 
         print('mse:{}, mae:{}'.format(mse, mae))
+        print('params:{}, epoch_time_s:{:.2f}, peak_mem_mb:{:.1f}'.format(*cost))
         if wandb is not None and wandb.run is not None:
-            wandb.run.summary.update({'MSE': mse, 'MAE': mae, 'RMSE': rmse, 'MAPE': mape, 'MSPE': mspe, 'CORR': corr})
+            wandb.run.summary.update({'MSE': mse, 'MAE': mae, 'RMSE': rmse, 'MAPE': mape, 'MSPE': mspe, 'CORR': corr,
+                                      'params': cost[0], 'epoch_time_s': cost[1], 'peak_mem_mb': cost[2]})
         f = open("result.txt", 'a')
         f.write(setting + "  \n")
-        f.write('mse:{}, mae:{}'.format(mse, mae))
+        f.write('mse:{}, mae:{}, params:{}, epoch_time_s:{:.2f}, peak_mem_mb:{:.1f}'.format(mse, mae, *cost))
         f.write('\n')
         f.write('\n')
         f.close()
 
-        self._write_readable_result(setting, mae, mse, rmse, mape, mspe, corr)
+        self._write_readable_result(setting, mae, mse, rmse, mape, mspe, corr, cost)
 
         np.save(folder_path + 'metrics.npy', np.array([mae, mse, rmse, mape, mspe, corr]))
         np.save(folder_path + 'pred.npy', preds)
@@ -200,7 +209,15 @@ class Exp_Main(Exp_Basic):
 
         return
 
-    def _write_readable_result(self, setting, mae, mse, rmse, mape, mspe, corr):
+    def _cost(self):
+        # parameter count, mean training time per epoch, peak GPU memory during training and testing
+        n_params = sum(p.numel() for p in self.model.parameters() if p.requires_grad)
+        epoch_times = getattr(self, 'epoch_times', [])
+        epoch_time = float(np.mean(epoch_times)) if epoch_times else 0.0
+        peak_mem = torch.cuda.max_memory_allocated(self.device) / 2 ** 20 if self.args.use_gpu else 0.0
+        return n_params, epoch_time, peak_mem
+
+    def _write_readable_result(self, setting, mae, mse, rmse, mape, mspe, corr, cost):
         args = self.args
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
@@ -222,6 +239,7 @@ class Exp_Main(Exp_Basic):
             '| decoder_depth | {} |'.format(args.decoder_depth),
             '| variate_attn | L={} d={} ff={} |'.format(args.variate_layers, args.variate_d_model, args.variate_d_ff),
             '| seed | {} |'.format(args.seed),
+            '| ablation | {} |'.format(args.des or '-'),
             '',
             '| Metric | Value |',
             '|---|---|',
@@ -231,6 +249,9 @@ class Exp_Main(Exp_Basic):
             '| MAPE | {:.4f} |'.format(mape),
             '| MSPE | {:.4f} |'.format(mspe),
             '| CORR | {:.4f} |'.format(corr),
+            '| params | {} |'.format(cost[0]),
+            '| epoch time (s) | {:.2f} |'.format(cost[1]),
+            '| peak GPU memory (MB) | {:.1f} |'.format(cost[2]),
             '',
             '---',
             '',
