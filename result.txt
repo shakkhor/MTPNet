@@ -1,0 +1,573 @@
+20261013-234148_finetune_MTPNet_Linear_ETTh1_ftM_sl96_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1_va0
+mse:0.5395975112915039, mae:0.5201705098152161
+
+20261013-234536_finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.5417145490646362, mae:0.5225192308425903
+
+20261014-000743_finetune_Dozerformer_ETTh1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.5510907173156738, mae:0.5239704847335815
+
+20261014-001630_finetune_Dozerformer_ETTh1_ftM_sl720_ll96_pl96_segl12_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.42669233679771423, mae:0.46525007486343384
+
+20261014-002457_finetune_MTPNet_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.4216836094856262, mae:0.4653681218624115
+
+20261014-002757_finetune_MTPNet_Linear_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.4132043123245239, mae:0.457310289144516
+
+20261014-020236_finetune_MTPNet_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.4216836094856262, mae:0.4653681218624115
+
+20261014-021407_finetune_MTPNet_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1_va0  
+mse:0.4127170145511627, mae:0.46051695942878723
+
+20261014-100843_finetune_MTPNet_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1  
+mse:0.36566659808158875, mae:0.3972255289554596
+
+20261014-101918_finetune_Dozerformer_Linear_ETTh1_ftM_sl720_ll96_pl96_segl24_dm8_Hlvl2_nh4_el2_dl1_df1  
+mse:0.3643794357776642, mae:0.3859228491783142
+
+20261014-102754_finetune_MTPNet_Linear_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1  
+mse:0.36556264758110046, mae:0.3940984010696411
+
+20261014-103750_finetune_MTPNet_Linear_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1  
+mse:0.3656213581562042, mae:0.3940359055995941
+
+20261014-104207_finetune_MTPNet_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1  
+mse:0.36566659808158875, mae:0.3972255289554596
+
+20261014-105800_finetune_MTPNet_ETTh1_ftM_sl720_ll96_pl96_segl[12, 24]_dm8_Hlvl2_nh4_el2_dl1_df1  
+mse:0.3722730278968811, mae:0.4012845754623413
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st0_seed2023  
+mse:0.3817431330680847, mae:0.3886191248893738
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st1_seed2023  
+mse:0.381097674369812, mae:0.38944026827812195
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st5_seed2023  
+mse:0.38174867630004883, mae:0.3886163532733917
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.38117915391921997, mae:0.3883909583091736
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.3806895613670349, mae:0.389136403799057
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st1_seed2023  
+mse:0.38067591190338135, mae:0.38950201869010925
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:0.3820941150188446, mae:0.3887549936771393
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw5_st0_seed2023  
+mse:0.38106992840766907, mae:0.3894274830818176
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st3_seed2023  
+mse:0.38178035616874695, mae:0.3886394500732422
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st5_seed2023  
+mse:0.38209736347198486, mae:0.38875362277030945
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.3821268081665039, mae:0.3887902796268463
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw5_st1_seed2023  
+mse:0.381097674369812, mae:0.38944026827812195
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw7_st0_seed2023  
+mse:0.38090780377388, mae:0.3894696533679962
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw7_st3_seed2023  
+mse:0.3809546232223511, mae:0.38945943117141724
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw7_st2_seed2023  
+mse:0.38096046447753906, mae:0.38948288559913635
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw7_st5_seed2023  
+mse:0.38088759779930115, mae:0.38947510719299316
+
+finetune_MTPNet_ETTh2_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st0_seed2023  
+mse:0.2856487035751343, mae:0.3342002332210541
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw5_st5_seed2023  
+mse:0.38109663128852844, mae:0.38947793841362
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw5_st3_seed2023  
+mse:0.38109225034713745, mae:0.38949206471443176
+
+finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw5_st2_seed2023  
+mse:0.38096046447753906, mae:0.38948288559913635
+
+finetune_SVPNet_ETTh1_ftM_sl720_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.3851752281188965, mae:0.4058113694190979
+
+finetune_SVPNet_ETTh1_ftM_sl720_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.4231390357017517, mae:0.43863219022750854
+
+finetune_SVPNet_ETTh1_ftM_sl720_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.43623459339141846, mae:0.45072323083877563
+
+finetune_SVPNet_ETTh1_ftM_sl720_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.47353142499923706, mae:0.4843961000442505
+
+finetune_SVPNet_ETTh2_ftM_sl720_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.29128801822662354, mae:0.34440961480140686
+
+finetune_SVPNet_ETTh2_ftM_sl720_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.3496217727661133, mae:0.3870391547679901
+
+finetune_SVPNet_ETTh2_ftM_sl720_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.38568562269210815, mae:0.4132321774959564
+
+finetune_SVPNet_ETTh2_ftM_sl720_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.49191388487815857, mae:0.48918789625167847
+
+finetune_SVPNet_ETTm1_ftM_sl720_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.2947268784046173, mae:0.3370656669139862
+
+finetune_SVPNet_ETTm2_ftM_sl720_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.15913079679012299, mae:0.2448088377714157
+
+finetune_SVPNet_ETTm1_ftM_sl720_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.34054452180862427, mae:0.36182358860969543
+
+finetune_SVPNet_ETTm2_ftM_sl720_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.2175936996936798, mae:0.2861752212047577
+
+finetune_SVPNet_ETTm1_ftM_sl720_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.37129247188568115, mae:0.3811468780040741
+
+finetune_SVPNet_ETTm2_ftM_sl720_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.27163851261138916, mae:0.32324084639549255
+
+finetune_SVPNet_ETTm1_ftM_sl720_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.43004095554351807, mae:0.41470715403556824
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl24_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:1.6739139556884766, mae:0.8342355489730835
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl36_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:1.1619776487350464, mae:0.7326503992080688
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl48_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:0.9540656208992004, mae:0.6465258002281189
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl60_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:1.299067497253418, mae:0.6870436072349548
+
+finetune_SVPNet_ETTm2_ftM_sl720_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3557296395301819, mae:0.3775644898414612
+
+finetune_SVPNet_Weather_ftM_sl720_ll96_pl96_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.14408524334430695, mae:0.18195520341396332
+
+finetune_SVPNet_Weather_ftM_sl720_ll96_pl192_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.1887834370136261, mae:0.22750678658485413
+
+finetune_SVPNet_Weather_ftM_sl720_ll96_pl336_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.24605681002140045, mae:0.27315253019332886
+
+finetune_SVPNet_Weather_ftM_sl720_ll96_pl720_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.30356138944625854, mae:0.3142736554145813
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.399262398481369, mae:0.4072546362876892
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.46027809381484985, mae:0.4438990652561188
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.5126503109931946, mae:0.47168949246406555
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.5391005277633667, mae:0.5061732530593872
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.2982207238674164, mae:0.338530570268631
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.37526869773864746, mae:0.38711339235305786
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.42439866065979004, mae:0.42416298389434814
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.44080692529678345, mae:0.4409230351448059
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.1691204011440277, mae:0.24795648455619812
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.232245534658432, mae:0.29107192158699036
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.28852128982543945, mae:0.3291718065738678
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3871576488018036, mae:0.3899461627006531
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl96_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.15170887112617493, mae:0.18911217153072357
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl192_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.20026938617229462, mae:0.23698262870311737
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl336_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.2634424865245819, mae:0.28381600975990295
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl720_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.34628039598464966, mae:0.3373919725418091
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.30932125449180603, mae:0.33618560433387756
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.36241355538368225, mae:0.36516129970550537
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3933226764202118, mae:0.38709279894828796
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.46312302350997925, mae:0.42860734462738037
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.3980853855609894, mae:0.4066498875617981
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.4637758731842041, mae:0.4465990960597992
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.5189614295959473, mae:0.47517427802085876
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.5405954122543335, mae:0.5072028636932373
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.2947899103164673, mae:0.33649322390556335
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.3748900294303894, mae:0.3871117830276489
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.41931480169296265, mae:0.4209204614162445
+
+finetune_SVPNet_ETTh2_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023  
+mse:0.44854849576950073, mae:0.44401389360427856
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.1690143346786499, mae:0.24773822724819183
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3099774420261383, mae:0.3369333744049072
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.23183363676071167, mae:0.2910086512565613
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3614983856678009, mae:0.36457911133766174
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3937017619609833, mae:0.38726213574409485
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.28969866037368774, mae:0.3296354413032532
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.4674464166164398, mae:0.4289172887802124
+
+finetune_SVPNet_ETTm2_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023  
+mse:0.3854163587093353, mae:0.38819923996925354
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl24_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:1.511966347694397, mae:0.7981522083282471
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl36_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:1.0672428607940674, mae:0.6938380599021912
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl48_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:0.9757475256919861, mae:0.6435156464576721
+
+finetune_SVPNet_ILI_ftM_sl96_ll24_pl60_segl[24, 48, 96]_dm64_Hlvl3_nh4_el2_dl1_df1_lw3_st0_seed2023  
+mse:1.2905912399291992, mae:0.6898963451385498
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl96_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.15389175713062286, mae:0.191667839884758
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl192_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.2000569850206375, mae:0.23673681914806366
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl336_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.2622189521789551, mae:0.28297314047813416
+
+finetune_SVPNet_Weather_ftM_sl96_ll96_pl720_segl[12, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw3_st3_seed2023  
+mse:0.34222880005836487, mae:0.33664658665657043
+
+finetune_SVPNet_Traffic_ftM_sl96_ll96_pl96_segl[8, 24, 48]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.4819015860557556, mae:0.24899525940418243
+
+finetune_SVPNet_Traffic_ftM_sl96_ll96_pl192_segl[8, 24, 48]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.49641308188438416, mae:0.2557825446128845
+
+finetune_SVPNet_Traffic_ftM_sl96_ll96_pl336_segl[8, 24, 48]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.5424377918243408, mae:0.2666715681552887
+
+finetune_SVPNet_Traffic_ftM_sl96_ll96_pl720_segl[8, 24, 48]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.5499118566513062, mae:0.29711470007896423
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.15658999979496002, mae:0.2442208081483841
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.17443804442882538, mae:0.2592005431652069
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.20036013424396515, mae:0.28558894991874695
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl720_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.23114384710788727, mae:0.31054630875587463
+
+finetune_SVPNet_Exchange_ftM_sl96_ll96_pl96_segl[8, 12, 24]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.08799026906490326, mae:0.20741689205169678
+
+finetune_SVPNet_Exchange_ftM_sl96_ll96_pl192_segl[8, 12, 24]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.19311919808387756, mae:0.3133336901664734
+
+finetune_SVPNet_Exchange_ftM_sl96_ll96_pl336_segl[8, 12, 24]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.36129918694496155, mae:0.4347594380378723
+
+finetune_SVPNet_Exchange_ftM_sl96_ll96_pl720_segl[8, 12, 24]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st2_seed2023  
+mse:0.9979090690612793, mae:0.7549118995666504
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.16007044911384583, mae:0.24767211079597473
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023  
+mse:0.17740364372730255, mae:0.26169732213020325
+
+finetune_Dozerformer_Linear_ETTh1_ftM_sl96_ll96_pl96_segl24_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_A_dozerformer_encdec  
+mse:0.41138696670532227, mae:0.4134046137332916, params:1519525, epoch_time_s:9.78, peak_mem_mb:247.6
+
+finetune_Dozerformer_Linear_ETTh1_ftM_sl96_ll96_pl192_segl24_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_A_dozerformer_encdec  
+mse:0.46528172492980957, mae:0.44818931818008423, params:1534213, epoch_time_s:11.83, peak_mem_mb:277.6
+
+finetune_Dozerformer_Linear_ETTh1_ftM_sl96_ll96_pl336_segl24_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_A_dozerformer_encdec  
+mse:0.5079711675643921, mae:0.4667966365814209, params:1556245, epoch_time_s:13.06, peak_mem_mb:322.7
+
+finetune_Dozerformer_Linear_ETTh1_ftM_sl96_ll96_pl720_segl24_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_A_dozerformer_encdec  
+mse:0.5080729126930237, mae:0.48646509647369385, params:1614997, epoch_time_s:19.28, peak_mem_mb:452.4
+
+finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec  
+mse:0.31475746631622314, mae:0.34389084577560425, params:403909, epoch_time_s:61.19, peak_mem_mb:244.3
+
+finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl192_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec  
+mse:0.3657606840133667, mae:0.36941641569137573, params:418597, epoch_time_s:74.23, peak_mem_mb:282.4
+
+finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl336_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec  
+mse:0.40060168504714966, mae:0.3956142067909241, params:440629, epoch_time_s:87.62, peak_mem_mb:338.7
+
+finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl720_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec  
+mse:0.46568360924720764, mae:0.4323759973049164, params:499381, epoch_time_s:131.82, peak_mem_mb:547.7
+
+finetune_Dozerformer_Linear_electricity_ftM_sl96_ll96_pl96_segl58_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_A_dozerformer_encdec  
+mse:0.1675550937652588, mae:0.25314244627952576, params:9563069, epoch_time_s:178.66, peak_mem_mb:4934.2
+
+finetune_Dozerformer_Linear_electricity_ftM_sl96_ll96_pl192_segl58_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_A_dozerformer_encdec  
+mse:0.17405709624290466, mae:0.2594848871231079, params:9721325, epoch_time_s:205.92, peak_mem_mb:5773.3
+
+finetune_Dozerformer_Linear_electricity_ftM_sl96_ll96_pl336_segl58_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_A_dozerformer_encdec  
+mse:0.18902656435966492, mae:0.27613499760627747, params:10182125, epoch_time_s:212.95, peak_mem_mb:8238.4
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_C1_mtpnet_nodec_single  
+mse:0.47901472449302673, mae:0.45330363512039185, params:1813486, epoch_time_s:4.81, peak_mem_mb:229.5
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_C1_mtpnet_nodec_single  
+mse:0.5421454906463623, mae:0.48691895604133606, params:1822798, epoch_time_s:4.73, peak_mem_mb:229.8
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_C1_mtpnet_nodec_single  
+mse:0.5817998051643372, mae:0.5075429677963257, params:1836766, epoch_time_s:4.61, peak_mem_mb:230.3
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_C1_mtpnet_nodec_single  
+mse:0.5824576020240784, mae:0.5285418033599854, params:1874014, epoch_time_s:4.37, peak_mem_mb:232.9
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_C1_mtpnet_nodec_single  
+mse:0.31561213731765747, mae:0.33943018317222595, params:1143982, epoch_time_s:19.73, peak_mem_mb:222.6
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_C1_mtpnet_nodec_single  
+mse:0.3690020442008972, mae:0.3680589199066162, params:1153294, epoch_time_s:19.74, peak_mem_mb:222.9
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_C1_mtpnet_nodec_single  
+mse:0.39881816506385803, mae:0.3890402317047119, params:1167262, epoch_time_s:20.05, peak_mem_mb:223.4
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_C1_mtpnet_nodec_single  
+mse:0.46869292855262756, mae:0.4290730953216553, params:1204510, epoch_time_s:19.10, peak_mem_mb:226.0
+
+finetune_Dozerformer_Linear_electricity_ftM_sl96_ll96_pl720_segl58_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_A_dozerformer_encdec  
+mse:0.2365850955247879, mae:0.31947317719459534, params:11261981, epoch_time_s:330.31, peak_mem_mb:14487.2
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_C1_mtpnet_nodec_single  
+mse:0.17101392149925232, mae:0.2598378360271454, params:6647638, epoch_time_s:141.77, peak_mem_mb:3557.5
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_C1_mtpnet_nodec_single  
+mse:0.1825471967458725, mae:0.2716253697872162, params:6656950, epoch_time_s:141.29, peak_mem_mb:3565.2
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_C1_mtpnet_nodec_single  
+mse:0.19999265670776367, mae:0.2897934019565582, params:6670918, epoch_time_s:141.09, peak_mem_mb:3573.9
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec  
+mse:0.4033994674682617, mae:0.4116045832633972, params:19590766, epoch_time_s:9.62, peak_mem_mb:2383.7
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec  
+mse:0.47085440158843994, mae:0.45070526003837585, params:19600078, epoch_time_s:9.43, peak_mem_mb:2384.4
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec  
+mse:0.5196779370307922, mae:0.47617751359939575, params:19614046, epoch_time_s:9.54, peak_mem_mb:2385.7
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec  
+mse:0.5434036254882812, mae:0.5090653300285339, params:19651294, epoch_time_s:9.23, peak_mem_mb:2385.9
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl720_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_C1_mtpnet_nodec_single  
+mse:0.24251826107501984, mae:0.32392004132270813, params:6708166, epoch_time_s:138.88, peak_mem_mb:3607.3
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_C_mtpnet_nodec  
+mse:0.31136399507522583, mae:0.33657190203666687, params:1550702, epoch_time_s:27.89, peak_mem_mb:260.4
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_C_mtpnet_nodec  
+mse:0.3653290271759033, mae:0.3664279878139496, params:1560014, epoch_time_s:28.81, peak_mem_mb:261.7
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_C_mtpnet_nodec  
+mse:0.39627981185913086, mae:0.38800376653671265, params:1573982, epoch_time_s:29.16, peak_mem_mb:261.2
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_C_mtpnet_nodec  
+mse:0.46938443183898926, mae:0.42895281314849854, params:1611230, epoch_time_s:29.16, peak_mem_mb:263.5
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_C_mtpnet_nodec  
+mse:0.166000097990036, mae:0.25194722414016724, params:21097750, epoch_time_s:182.20, peak_mem_mb:5201.4
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_C_mtpnet_nodec  
+mse:0.17598457634449005, mae:0.2614210844039917, params:21107062, epoch_time_s:181.76, peak_mem_mb:39052.7
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_C_mtpnet_nodec  
+mse:0.1940913051366806, mae:0.2794875502586365, params:21121030, epoch_time_s:180.52, peak_mem_mb:5220.9
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_D1_ours_single_patch  
+mse:0.4312727153301239, mae:0.4285753071308136, params:2148846, epoch_time_s:10.25, peak_mem_mb:239.8
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_D1_ours_single_patch  
+mse:0.49645552039146423, mae:0.46500667929649353, params:2158158, epoch_time_s:10.39, peak_mem_mb:240.1
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl720_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_C_mtpnet_nodec  
+mse:0.2362346351146698, mae:0.3147563338279724, params:21158278, epoch_time_s:177.80, peak_mem_mb:5254.4
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_D1_ours_single_patch  
+mse:0.5424946546554565, mae:0.4888877272605896, params:2172126, epoch_time_s:10.24, peak_mem_mb:240.6
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24]_dm8_Hlvl1_nh4_el2_dl1_df1_lw3_st7_seed2023_D1_ours_single_patch  
+mse:0.5588286519050598, mae:0.5166900157928467, params:2209374, epoch_time_s:9.38, peak_mem_mb:243.1
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_D1_ours_single_patch  
+mse:0.311706006526947, mae:0.3386331796646118, params:1479342, epoch_time_s:44.27, peak_mem_mb:234.2
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_D1_ours_single_patch  
+mse:0.3693678081035614, mae:0.36903882026672363, params:1488654, epoch_time_s:44.99, peak_mem_mb:234.5
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_D1_ours_single_patch  
+mse:0.39903897047042847, mae:0.39077073335647583, params:1502622, epoch_time_s:42.85, peak_mem_mb:235.0
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12]_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_D1_ours_single_patch  
+mse:0.472730427980423, mae:0.43202316761016846, params:1539870, epoch_time_s:42.34, peak_mem_mb:237.5
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_D1_ours_single_patch  
+mse:0.16007044911384583, mae:0.24767211079597473, params:7224150, epoch_time_s:148.19, peak_mem_mb:3820.4
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_D1_ours_single_patch  
+mse:0.17740872502326965, mae:0.2617184519767761, params:7233462, epoch_time_s:151.88, peak_mem_mb:3826.6
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_D1_ours_single_patch  
+mse:0.20726357400417328, mae:0.2927376627922058, params:7247430, epoch_time_s:386.46, peak_mem_mb:3837.3
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl720_segl[58]_dm8_Hlvl1_nh4_el2_dl1_df1_lw1_st2_seed2023_D1_ours_single_patch  
+mse:0.23464374244213104, mae:0.31327006220817566, params:7284678, epoch_time_s:393.36, peak_mem_mb:3867.6
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_D_ours  
+mse:0.3980853855609894, mae:0.4066498875617981, params:19936878, epoch_time_s:63.26, peak_mem_mb:2392.3
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_D_ours  
+mse:0.46371662616729736, mae:0.44656994938850403, params:19946190, epoch_time_s:65.51, peak_mem_mb:2393.0
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_D_ours  
+mse:0.5189614295959473, mae:0.47517427802085876, params:19960158, epoch_time_s:61.77, peak_mem_mb:2394.3
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_D_ours  
+mse:0.5406040549278259, mae:0.5072053670883179, params:19997406, epoch_time_s:59.00, peak_mem_mb:2394.5
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_D_ours  
+mse:0.36208388209342957, mae:0.36459216475486755, params:1900750, epoch_time_s:238.30, peak_mem_mb:278.6
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_D_ours  
+mse:0.3091687858104706, mae:0.33699366450309753, params:1891438, epoch_time_s:262.34, peak_mem_mb:277.2
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_D_ours  
+mse:0.3938823342323303, mae:0.3873627483844757, params:1914718, epoch_time_s:257.21, peak_mem_mb:278.1
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_D_ours  
+mse:0.4677943289279938, mae:0.4292195439338684, params:1951966, epoch_time_s:260.79, peak_mem_mb:280.3
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours  
+mse:0.1567462980747223, mae:0.24438489973545074, params:21920790, epoch_time_s:483.78, peak_mem_mb:5923.1
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours  
+mse:0.17443813383579254, mae:0.25920096039772034, params:21930102, epoch_time_s:493.09, peak_mem_mb:5928.8
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours  
+mse:0.19943830370903015, mae:0.285367876291275, params:21944070, epoch_time_s:484.53, peak_mem_mb:5937.6
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl720_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours  
+mse:0.23280613124370575, mae:0.312463641166687, params:21981318, epoch_time_s:472.78, peak_mem_mb:5969.3
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E1_no_variate_mixer  
+mse:0.40364372730255127, mae:0.41171708703041077, params:19590766, epoch_time_s:62.42, peak_mem_mb:2387.0
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E1_no_variate_mixer  
+mse:0.47105592489242554, mae:0.45082172751426697, params:19600078, epoch_time_s:62.31, peak_mem_mb:2387.7
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E1_no_variate_mixer  
+mse:0.519794225692749, mae:0.47625628113746643, params:19614046, epoch_time_s:61.23, peak_mem_mb:2389.0
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E1_no_variate_mixer  
+mse:0.5434978604316711, mae:0.5091233253479004, params:19651294, epoch_time_s:58.67, peak_mem_mb:2389.2
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl96_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_E1_no_variate_mixer  
+mse:0.3127633035182953, mae:0.3381366431713104, params:1550702, epoch_time_s:265.63, peak_mem_mb:268.3
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl192_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_E1_no_variate_mixer  
+mse:0.36500081419944763, mae:0.36667999625205994, params:1560014, epoch_time_s:231.59, peak_mem_mb:269.6
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl336_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_E1_no_variate_mixer  
+mse:0.39757585525512695, mae:0.38886383175849915, params:1573982, epoch_time_s:251.37, peak_mem_mb:269.1
+
+finetune_SVPNet_ETTm1_ftM_sl96_ll96_pl720_segl[12, 16]_dm8_Hlvl2_nh4_el2_dl1_df1_lw2_st4_seed2023_E1_no_variate_mixer  
+mse:0.4654455780982971, mae:0.42839670181274414, params:1611230, epoch_time_s:254.59, peak_mem_mb:271.4
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl96_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_E1_no_variate_mixer  
+mse:0.16639170050621033, mae:0.25218790769577026, params:21097750, epoch_time_s:480.18, peak_mem_mb:5234.5
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl192_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_E1_no_variate_mixer  
+mse:0.17633216083049774, mae:0.2615799605846405, params:21107062, epoch_time_s:482.66, peak_mem_mb:5242.1
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_E1_no_variate_mixer  
+mse:0.19440795481204987, mae:0.2797321677207947, params:21121030, epoch_time_s:464.76, peak_mem_mb:5250.5
+
+finetune_SVPNet_electricity_ftM_sl96_ll96_pl720_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_E1_no_variate_mixer  
+mse:0.23620960116386414, mae:0.31477174162864685, params:21158278, epoch_time_s:457.83, peak_mem_mb:5286.7
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl96_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E2_no_variate_pos  
+mse:0.39927738904953003, mae:0.4072459936141968, params:19920750, epoch_time_s:62.30, peak_mem_mb:2392.0
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl192_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E2_no_variate_pos  
+mse:0.46027809381484985, mae:0.4438990652561188, params:19930062, epoch_time_s:62.67, peak_mem_mb:2392.7
+
+finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl336_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_E2_no_variate_pos  
+mse:0.5126643180847168, mae:0.4716981053352356, params:19944030, epoch_time_s:61.78, peak_mem_mb:2394.1
+

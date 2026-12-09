@@ -1,0 +1,148 @@
+Args in experiment:
+{
+    "H_depth": 1,
+    "attn_type": "dozer",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "ETTm1",
+    "data_dim": 7,
+    "data_path": "ETT-data/ETTm1.csv",
+    "data_split": [
+        34560,
+        11520,
+        11520
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "des": "A_dozerformer_encdec",
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 1,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 8e-05,
+    "local_window": 2,
+    "loss": "L1",
+    "mode": "finetune",
+    "model": "Dozerformer_Linear",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": 12,
+    "patience": 5,
+    "pred_len": 96,
+    "root_path": "./data/dataset/",
+    "scale_fusion": 1,
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 4,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_decomp": 1,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "use_revin": 1,
+    "use_variate_mixer": 1,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "variate_pos_embed": 1,
+    "vary_len": 1
+}
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /home/sgf.edubear.net/as235s/.netrc.
+wandb: Currently logged in as: abdullahshakkhor (abdullahshakkhor-missouri-state-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/wandb/run-20261202_031754-sle4znpv
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/sle4znpv
+Use GPU: cuda:1
+>>>>>>>start training : finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 34369
+val 11425
+test 11425
+Epoch:   1, Steps: 1075, cost time: 73.34 | Train Loss: 0.4236 Vali Loss: 0.4226 Test Loss: 0.3770
+Validation loss decreased (inf --> 0.422643).  Saving model ...
+Epoch:   2, Steps: 1075, cost time: 72.39 | Train Loss: 0.3862 Vali Loss: 0.4073 Test Loss: 0.3612
+Validation loss decreased (0.422643 --> 0.407282).  Saving model ...
+Epoch:   3, Steps: 1075, cost time: 73.04 | Train Loss: 0.3781 Vali Loss: 0.4008 Test Loss: 0.3533
+Validation loss decreased (0.407282 --> 0.400828).  Saving model ...
+Epoch:   4, Steps: 1075, cost time: 73.91 | Train Loss: 0.3733 Vali Loss: 0.4013 Test Loss: 0.3526
+EarlyStopping counter: 1 out of 5
+Epoch:   5, Steps: 1075, cost time: 75.32 | Train Loss: 0.3703 Vali Loss: 0.3988 Test Loss: 0.3512
+Validation loss decreased (0.400828 --> 0.398803).  Saving model ...
+Epoch:   6, Steps: 1075, cost time: 75.37 | Train Loss: 0.3677 Vali Loss: 0.3996 Test Loss: 0.3518
+EarlyStopping counter: 1 out of 5
+Epoch:   7, Steps: 1075, cost time: 74.79 | Train Loss: 0.3656 Vali Loss: 0.3995 Test Loss: 0.3497
+EarlyStopping counter: 2 out of 5
+Epoch:   8, Steps: 1075, cost time: 76.08 | Train Loss: 0.3633 Vali Loss: 0.3998 Test Loss: 0.3496
+EarlyStopping counter: 3 out of 5
+Epoch:   9, Steps: 1075, cost time: 76.57 | Train Loss: 0.3612 Vali Loss: 0.3956 Test Loss: 0.3458
+Validation loss decreased (0.398803 --> 0.395647).  Saving model ...
+Epoch:  10, Steps: 1075, cost time: 74.48 | Train Loss: 0.3597 Vali Loss: 0.3977 Test Loss: 0.3476
+EarlyStopping counter: 1 out of 5
+Epoch:  11, Steps: 1075, cost time: 76.61 | Train Loss: 0.3585 Vali Loss: 0.3962 Test Loss: 0.3453
+EarlyStopping counter: 2 out of 5
+Epoch:  12, Steps: 1075, cost time: 74.62 | Train Loss: 0.3574 Vali Loss: 0.3958 Test Loss: 0.3453
+EarlyStopping counter: 3 out of 5
+Epoch:  13, Steps: 1075, cost time: 77.75 | Train Loss: 0.3563 Vali Loss: 0.3962 Test Loss: 0.3460
+EarlyStopping counter: 4 out of 5
+Epoch:  14, Steps: 1075, cost time: 76.81 | Train Loss: 0.3560 Vali Loss: 0.3956 Test Loss: 0.3442
+Validation loss decreased (0.395647 --> 0.395616).  Saving model ...
+Epoch:  15, Steps: 1075, cost time: 72.79 | Train Loss: 0.3554 Vali Loss: 0.3947 Test Loss: 0.3439
+Validation loss decreased (0.395616 --> 0.394730).  Saving model ...
+Epoch:  16, Steps: 1075, cost time: 74.36 | Train Loss: 0.3550 Vali Loss: 0.3955 Test Loss: 0.3447
+EarlyStopping counter: 1 out of 5
+Epoch:  17, Steps: 1075, cost time: 74.41 | Train Loss: 0.3545 Vali Loss: 0.3960 Test Loss: 0.3453
+EarlyStopping counter: 2 out of 5
+Epoch:  18, Steps: 1075, cost time: 73.82 | Train Loss: 0.3544 Vali Loss: 0.3949 Test Loss: 0.3440
+EarlyStopping counter: 3 out of 5
+Epoch:  19, Steps: 1075, cost time: 73.88 | Train Loss: 0.3543 Vali Loss: 0.3955 Test Loss: 0.3444
+EarlyStopping counter: 4 out of 5
+Epoch:  20, Steps: 1075, cost time: 73.08 | Train Loss: 0.3541 Vali Loss: 0.3962 Test Loss: 0.3442
+EarlyStopping counter: 5 out of 5
+Early stopping
+>>>>>>>testing : finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 11425
+test shape: (11424, 96, 7) (11424, 96, 7)
+mse:0.31475746631622314, mae:0.34389084577560425
+params:403909, epoch_time_s:61.19, peak_mem_mb:244.3
+wandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:      epoch ▁▁▂▂▂▃▃▄▄▄▅▅▅▆▆▇▇▇██
+wandb:  test_loss █▅▃▃▃▃▂▂▁▂▁▁▁▁▁▁▁▁▁▁
+wandb: train_loss █▄▃▃▃▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁
+wandb:  vali_loss █▄▃▃▂▂▂▂▁▂▁▁▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:         CORR 0.73687
+wandb:          MAE 0.34389
+wandb:         MAPE 0.67034
+wandb:          MSE 0.31476
+wandb:         MSPE 336.69281
+wandb:         RMSE 0.56103
+wandb:        epoch 20
+wandb: epoch_time_s 61.19366
+wandb:       params 403909
+wandb:  peak_mem_mb 244.27197
+wandb:           +3 ...
+wandb: 
+wandb: 🚀 View run finetune_Dozerformer_Linear_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_A_dozerformer_encdec at: https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/sle4znpv
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261202_031754-sle4znpv/logs
+Finished Training

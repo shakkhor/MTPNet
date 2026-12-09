@@ -1,0 +1,89 @@
+Args in experiment:
+{
+    "H_depth": 1,
+    "attn_type": "dozer",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "ETTm1",
+    "data_dim": 7,
+    "data_path": "ETT-data/ETTm1.csv",
+    "data_split": [
+        34560,
+        11520,
+        11520
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "des": "B_dozer_nodec",
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 1,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 8e-05,
+    "local_window": 2,
+    "loss": "L1",
+    "mode": "finetune",
+    "model": "Dozerformer_NoDec",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": 12,
+    "patience": 5,
+    "pred_len": 96,
+    "root_path": "./data/dataset/",
+    "scale_fusion": 1,
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 4,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_decomp": 1,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "use_revin": 1,
+    "use_variate_mixer": 1,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "variate_pos_embed": 1,
+    "vary_len": 1
+}
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /home/sgf.edubear.net/as235s/.netrc.
+wandb: Currently logged in as: abdullahshakkhor (abdullahshakkhor-missouri-state-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/wandb/run-20261202_070229-5zrjblir
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run finetune_Dozerformer_NoDec_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_B_dozer_nodec
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/5zrjblir
+Use GPU: cuda:1
+>>>>>>>start training : finetune_Dozerformer_NoDec_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_B_dozer_nodec>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 34369
+val 11425
+test 11425
+Traceback (most recent call last):
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/run.py", line 212, in <module>
+    main()
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/run.py", line 158, in main
+    exp.train(setting)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/exp/exp_main.py", line 114, in train
+    self.model.epoch += 1
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1614, in __getattr__
+    raise AttributeError("'{}' object has no attribute '{}'".format(
+AttributeError: 'Model' object has no attribute 'epoch'
+[1;34mwandb[0m: 
+[1;34mwandb[0m: 🚀 View run [33mfinetune_Dozerformer_NoDec_ETTm1_ftM_sl96_ll96_pl96_segl12_dm8_Hlvl1_nh4_el2_dl1_df1_lw2_st4_seed2023_B_dozer_nodec[0m at: [34mhttps://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/5zrjblir[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/run-20261202_070229-5zrjblir/logs[0m

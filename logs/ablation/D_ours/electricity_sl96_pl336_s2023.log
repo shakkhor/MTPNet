@@ -1,0 +1,146 @@
+Args in experiment:
+{
+    "H_depth": 2,
+    "attn_type": "dozer",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "electricity",
+    "data_dim": 321,
+    "data_path": "electricity/electricity.csv",
+    "data_split": [
+        0.7,
+        0.1,
+        0.2
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "des": "D_ours",
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 1,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 0.0001,
+    "local_window": 1,
+    "loss": "L1",
+    "mode": "finetune",
+    "model": "SVPNet",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": [
+        58,
+        96
+    ],
+    "patience": 5,
+    "pred_len": 336,
+    "root_path": "./data/dataset/",
+    "scale_fusion": 1,
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 2,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_decomp": 1,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "use_revin": 1,
+    "use_variate_mixer": 1,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "variate_pos_embed": 1,
+    "vary_len": 1
+}
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /home/sgf.edubear.net/as235s/.netrc.
+wandb: Currently logged in as: abdullahshakkhor (abdullahshakkhor-missouri-state-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/wandb/run-20261203_022725-x5dhad9e
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/x5dhad9e
+Use GPU: cuda:1
+>>>>>>>start training : finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 17981
+val 2297
+test 4925
+Epoch:   1, Steps: 562, cost time: 565.26 | Train Loss: 0.3986 Vali Loss: 0.3064 Test Loss: 0.3332
+Validation loss decreased (inf --> 0.306416).  Saving model ...
+Epoch:   2, Steps: 562, cost time: 573.80 | Train Loss: 0.3219 Vali Loss: 0.2901 Test Loss: 0.3161
+Validation loss decreased (0.306416 --> 0.290077).  Saving model ...
+Epoch:   3, Steps: 562, cost time: 577.03 | Train Loss: 0.3083 Vali Loss: 0.2775 Test Loss: 0.3021
+Validation loss decreased (0.290077 --> 0.277487).  Saving model ...
+Epoch:   4, Steps: 562, cost time: 563.59 | Train Loss: 0.3005 Vali Loss: 0.2718 Test Loss: 0.2965
+Validation loss decreased (0.277487 --> 0.271819).  Saving model ...
+Epoch:   5, Steps: 562, cost time: 567.31 | Train Loss: 0.2954 Vali Loss: 0.2684 Test Loss: 0.2926
+Validation loss decreased (0.271819 --> 0.268355).  Saving model ...
+Epoch:   6, Steps: 562, cost time: 610.98 | Train Loss: 0.2914 Vali Loss: 0.2633 Test Loss: 0.2889
+Validation loss decreased (0.268355 --> 0.263286).  Saving model ...
+Epoch:   7, Steps: 562, cost time: 605.60 | Train Loss: 0.2883 Vali Loss: 0.2617 Test Loss: 0.2865
+Validation loss decreased (0.263286 --> 0.261749).  Saving model ...
+Epoch:   8, Steps: 562, cost time: 604.03 | Train Loss: 0.2859 Vali Loss: 0.2597 Test Loss: 0.2846
+Validation loss decreased (0.261749 --> 0.259743).  Saving model ...
+Epoch:   9, Steps: 562, cost time: 608.42 | Train Loss: 0.2838 Vali Loss: 0.2586 Test Loss: 0.2834
+Validation loss decreased (0.259743 --> 0.258634).  Saving model ...
+Epoch:  10, Steps: 562, cost time: 604.56 | Train Loss: 0.2821 Vali Loss: 0.2561 Test Loss: 0.2831
+Validation loss decreased (0.258634 --> 0.256089).  Saving model ...
+Epoch:  11, Steps: 562, cost time: 607.22 | Train Loss: 0.2799 Vali Loss: 0.2570 Test Loss: 0.2859
+EarlyStopping counter: 1 out of 5
+Epoch:  12, Steps: 562, cost time: 610.30 | Train Loss: 0.2774 Vali Loss: 0.2558 Test Loss: 0.2854
+Validation loss decreased (0.256089 --> 0.255781).  Saving model ...
+Epoch:  13, Steps: 562, cost time: 608.66 | Train Loss: 0.2754 Vali Loss: 0.2569 Test Loss: 0.2920
+EarlyStopping counter: 1 out of 5
+Epoch:  14, Steps: 562, cost time: 607.99 | Train Loss: 0.2739 Vali Loss: 0.2609 Test Loss: 0.2994
+EarlyStopping counter: 2 out of 5
+Epoch:  15, Steps: 562, cost time: 611.05 | Train Loss: 0.2727 Vali Loss: 0.2568 Test Loss: 0.2899
+EarlyStopping counter: 3 out of 5
+Epoch:  16, Steps: 562, cost time: 608.31 | Train Loss: 0.2718 Vali Loss: 0.2567 Test Loss: 0.2890
+EarlyStopping counter: 4 out of 5
+Epoch:  17, Steps: 562, cost time: 594.40 | Train Loss: 0.2711 Vali Loss: 0.2559 Test Loss: 0.2878
+EarlyStopping counter: 5 out of 5
+Early stopping
+>>>>>>>testing : finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 4925
+test shape: (4896, 336, 321) (4896, 336, 321)
+mse:0.19943830370903015, mae:0.285367876291275
+params:21944070, epoch_time_s:484.53, peak_mem_mb:5937.6
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:      epoch ▁▁▂▂▃▃▄▄▅▅▅▆▆▇▇██
+wandb:  test_loss █▆▄▃▂▂▁▁▁▁▁▁▂▃▂▂▂
+wandb: train_loss █▄▃▃▂▂▂▂▂▂▁▁▁▁▁▁▁
+wandb:  vali_loss █▆▄▃▃▂▂▂▁▁▁▁▁▂▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:         CORR 0.87792
+wandb:          MAE 0.28537
+wandb:         MAPE 0.54239
+wandb:          MSE 0.19944
+wandb:         MSPE 286968.5625
+wandb:         RMSE 0.44659
+wandb:        epoch 17
+wandb: epoch_time_s 484.53457
+wandb:       params 21944070
+wandb:  peak_mem_mb 5937.57617
+wandb:           +3 ...
+wandb: 
+wandb: 🚀 View run finetune_SVPNet_electricity_ftM_sl96_ll96_pl336_segl[58, 96]_dm8_Hlvl2_nh4_el2_dl1_df1_lw1_st2_seed2023_D_ours at: https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/x5dhad9e
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261203_022725-x5dhad9e/logs
+Finished Training

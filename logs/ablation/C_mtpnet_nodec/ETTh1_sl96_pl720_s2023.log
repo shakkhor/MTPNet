@@ -1,0 +1,152 @@
+Args in experiment:
+{
+    "H_depth": 3,
+    "attn_type": "full",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "ETTh1",
+    "data_dim": 7,
+    "data_path": "ETT-data/ETTh1.csv",
+    "data_split": [
+        8640,
+        2880,
+        2880
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "des": "C_mtpnet_nodec",
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 1,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 5e-06,
+    "local_window": 3,
+    "loss": "L1",
+    "mode": "finetune",
+    "model": "SVPNet",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": [
+        24,
+        48,
+        96
+    ],
+    "patience": 5,
+    "pred_len": 720,
+    "root_path": "./data/dataset/",
+    "scale_fusion": 1,
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 7,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_decomp": 1,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "use_revin": 1,
+    "use_variate_mixer": 0,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "variate_pos_embed": 1,
+    "vary_len": 1
+}
+wandb: [wandb.login()] Loaded credentials for https://api.forge.coreweave.com from /home/sgf.edubear.net/as235s/.netrc.
+wandb: Currently logged in as: abdullahshakkhor (abdullahshakkhor-missouri-state-university) to https://api.forge.coreweave.com. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.31.0
+wandb: Run data is saved locally in /home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/wandb/run-20261202_101120-hp5i6k6n
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec
+wandb: ⭐️ View project at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: 🚀 View run at https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/hp5i6k6n
+Use GPU: cuda:1
+>>>>>>>start training : finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 7825
+val 2161
+test 2161
+Epoch:   1, Steps: 245, cost time: 11.96 | Train Loss: 0.6518 Vali Loss: 1.0069 Test Loss: 0.6007
+Validation loss decreased (inf --> 1.006882).  Saving model ...
+Epoch:   2, Steps: 245, cost time: 10.98 | Train Loss: 0.6354 Vali Loss: 0.9946 Test Loss: 0.5904
+Validation loss decreased (1.006882 --> 0.994555).  Saving model ...
+Epoch:   3, Steps: 245, cost time: 10.76 | Train Loss: 0.6291 Vali Loss: 0.9850 Test Loss: 0.5818
+Validation loss decreased (0.994555 --> 0.984962).  Saving model ...
+Epoch:   4, Steps: 245, cost time: 11.09 | Train Loss: 0.6233 Vali Loss: 0.9726 Test Loss: 0.5708
+Validation loss decreased (0.984962 --> 0.972568).  Saving model ...
+Epoch:   5, Steps: 245, cost time: 10.81 | Train Loss: 0.6165 Vali Loss: 0.9599 Test Loss: 0.5598
+Validation loss decreased (0.972568 --> 0.959916).  Saving model ...
+Epoch:   6, Steps: 245, cost time: 11.25 | Train Loss: 0.6103 Vali Loss: 0.9495 Test Loss: 0.5504
+Validation loss decreased (0.959916 --> 0.949452).  Saving model ...
+Epoch:   7, Steps: 245, cost time: 11.54 | Train Loss: 0.6047 Vali Loss: 0.9399 Test Loss: 0.5430
+Validation loss decreased (0.949452 --> 0.939872).  Saving model ...
+Epoch:   8, Steps: 245, cost time: 11.01 | Train Loss: 0.5999 Vali Loss: 0.9315 Test Loss: 0.5360
+Validation loss decreased (0.939872 --> 0.931549).  Saving model ...
+Epoch:   9, Steps: 245, cost time: 11.05 | Train Loss: 0.5960 Vali Loss: 0.9236 Test Loss: 0.5306
+Validation loss decreased (0.931549 --> 0.923554).  Saving model ...
+Epoch:  10, Steps: 245, cost time: 10.61 | Train Loss: 0.5924 Vali Loss: 0.9170 Test Loss: 0.5264
+Validation loss decreased (0.923554 --> 0.917027).  Saving model ...
+Epoch:  11, Steps: 245, cost time: 10.86 | Train Loss: 0.5896 Vali Loss: 0.9121 Test Loss: 0.5216
+Validation loss decreased (0.917027 --> 0.912132).  Saving model ...
+Epoch:  12, Steps: 245, cost time: 11.26 | Train Loss: 0.5872 Vali Loss: 0.9083 Test Loss: 0.5184
+Validation loss decreased (0.912132 --> 0.908309).  Saving model ...
+Epoch:  13, Steps: 245, cost time: 10.91 | Train Loss: 0.5852 Vali Loss: 0.9046 Test Loss: 0.5158
+Validation loss decreased (0.908309 --> 0.904621).  Saving model ...
+Epoch:  14, Steps: 245, cost time: 10.75 | Train Loss: 0.5835 Vali Loss: 0.9019 Test Loss: 0.5135
+Validation loss decreased (0.904621 --> 0.901874).  Saving model ...
+Epoch:  15, Steps: 245, cost time: 10.93 | Train Loss: 0.5825 Vali Loss: 0.9000 Test Loss: 0.5121
+Validation loss decreased (0.901874 --> 0.899950).  Saving model ...
+Epoch:  16, Steps: 245, cost time: 10.97 | Train Loss: 0.5816 Vali Loss: 0.8989 Test Loss: 0.5109
+Validation loss decreased (0.899950 --> 0.898919).  Saving model ...
+Epoch:  17, Steps: 245, cost time: 11.12 | Train Loss: 0.5811 Vali Loss: 0.8973 Test Loss: 0.5100
+Validation loss decreased (0.898919 --> 0.897328).  Saving model ...
+Epoch:  18, Steps: 245, cost time: 11.23 | Train Loss: 0.5806 Vali Loss: 0.8976 Test Loss: 0.5095
+EarlyStopping counter: 1 out of 5
+Epoch:  19, Steps: 245, cost time: 10.85 | Train Loss: 0.5804 Vali Loss: 0.8969 Test Loss: 0.5092
+Validation loss decreased (0.897328 --> 0.896928).  Saving model ...
+Epoch:  20, Steps: 245, cost time: 11.01 | Train Loss: 0.5803 Vali Loss: 0.8969 Test Loss: 0.5091
+Validation loss decreased (0.896928 --> 0.896857).  Saving model ...
+>>>>>>>testing : finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2161
+test shape: (2144, 720, 7) (2144, 720, 7)
+mse:0.5434036254882812, mae:0.5090653300285339
+params:19651294, epoch_time_s:9.23, peak_mem_mb:2385.9
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:      epoch ▁▁▂▂▂▃▃▄▄▄▅▅▅▆▆▇▇▇██
+wandb:  test_loss █▇▇▆▅▄▄▃▃▂▂▂▂▁▁▁▁▁▁▁
+wandb: train_loss █▆▆▅▅▄▃▃▃▂▂▂▁▁▁▁▁▁▁▁
+wandb:  vali_loss █▇▇▆▅▄▄▃▃▂▂▂▁▁▁▁▁▁▁▁
+wandb: 
+wandb: Run summary:
+wandb:         CORR 0.47051
+wandb:          MAE 0.50907
+wandb:         MAPE 0.88137
+wandb:          MSE 0.5434
+wandb:         MSPE 46307.27734
+wandb:         RMSE 0.73716
+wandb:        epoch 20
+wandb: epoch_time_s 9.23338
+wandb:       params 19651294
+wandb:  peak_mem_mb 2385.89111
+wandb:           +3 ...
+wandb: 
+wandb: 🚀 View run finetune_SVPNet_ETTh1_ftM_sl96_ll96_pl720_segl[24, 48, 96]_dm8_Hlvl3_nh4_el2_dl1_df1_lw3_st7_seed2023_C_mtpnet_nodec at: https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet/runs/hp5i6k6n
+wandb: ⭐️ View project at: https://forge.coreweave.com/wandb/abdullahshakkhor-missouri-state-university/SVPNet
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261202_101120-hp5i6k6n/logs
+Finished Training
