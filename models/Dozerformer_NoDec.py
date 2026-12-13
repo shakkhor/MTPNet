@@ -13,6 +13,7 @@ from models.build_model_util import series_decomp_multi
 class Model(nn.Module):
     def __init__(self, configs):
         super().__init__()
+        self.epoch = 0
         self.mode = configs.mode
         assert self.mode in ["pretrain", 'finetune', "forecasting"], "Error mode."
         self.patch_size = configs.patch_size
