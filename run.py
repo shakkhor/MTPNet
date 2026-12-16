@@ -71,6 +71,8 @@ def main():
     parser.add_argument('--variate_pos_embed', type=int, default=1,
                         help='1 adds a learnable positional encoding to the variate attention tokens, 0 turns it off')
 
+    parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
+                        help='kind of run, used to filter runs in wandb: main results, ablation, or exp (trials)')
 
     args = parser.parse_args()
 
@@ -171,7 +173,8 @@ def start_wandb(args: Namespace, setting: str):
         return None
     try:
         return wandb.init(project=os.environ.get('WANDB_PROJECT', 'SVPNet'), entity=os.environ.get('WANDB_ENTITY'),
-                          name=setting, config=vars(args))
+                          name=setting, config=vars(args), group=args.run_type,
+                          tags=[args.run_type])
     except Exception as e:
         print('wandb not started ({}), run is not logged to wandb'.format(e))
         return None

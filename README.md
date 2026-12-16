@@ -22,6 +22,19 @@ Multivariate Time Series (MTS) forecasting involves modeling temporal dependenci
    bash ./scripts/ILI.sh
    ```
 
+## Debug
+A short ETTh1 run (horizon 96, 1 epoch, small batch) for stepping through the code.
+
+PyCharm: Run → Edit Configurations → Python, script `run.py`, working directory the repo root, `WANDB_MODE=disabled` in Environment variables (so debug runs are not sent to wandb), and paste this into Parameters:
+```
+--seed 2023 --data ETTh1 --model SVPNet --batch_size 4 --moving_avg "13, 17" --seq_len 96 --label_len 96 --pred_len 96 --embed_dim 8 --learning_rate 5e-6 --patch_size "24, 48, 96" --local_window 3 --stride 7 --vary_len 1 --train_epochs 1
+```
+
+Terminal:
+```
+WANDB_MODE=disabled python3 run.py --seed 2023 --data ETTh1 --model SVPNet --batch_size 4 --moving_avg "13, 17" --seq_len 96 --label_len 96 --pred_len 96 --embed_dim 8 --learning_rate 5e-6 --patch_size "24, 48, 96" --local_window 3 --stride 7 --vary_len 1 --train_epochs 1
+```
+
 ## Citation
 If you find this repository beneficial for your research, kindly include a citation:
 ```
