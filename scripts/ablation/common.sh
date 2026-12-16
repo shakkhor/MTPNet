@@ -72,7 +72,7 @@ list_jobs() {
                     --moving_avg "$moving_avg" --seq_len "$seq_len" --label_len "$label_len" --pred_len "$pl"
                     --embed_dim "$embed_dim" --dropout "$(dropout_for "$data" "$pl")" --learning_rate "$lr"
                     --patch_size "$patch_size" --local_window "$local_window" --stride "$stride"
-                    --vary_len "$vary_len" --des "$ABL_NAME" "${EXTRA[@]}")
+                    --vary_len "$vary_len" --des "$ABL_NAME" --run_type ablation "${EXTRA[@]}")
         printf '%s\t%s\n' "$LOG_ROOT/$ABL_NAME/${data}_sl${seq_len}_pl${pl}_s${seed}.log" "$(printf '%q ' "${args[@]}")"
       done
     done

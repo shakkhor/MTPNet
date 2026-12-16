@@ -80,6 +80,8 @@ def main():
     parser.add_argument('--use_decomp', type=int, default=1, help='1 splits the input into trend and seasonal, 0 uses one branch')
     parser.add_argument('--use_revin', type=int, default=1, help='1 uses RevIN instance normalization, 0 turns it off')
     parser.add_argument('--des', type=str, default='', help='run tag added to the setting name, keeps ablation runs apart')
+    parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
+                        help='kind of run, used to filter runs in wandb: main results, ablation, or exp (trials)')
 
 
     args = parser.parse_args()
@@ -181,7 +183,8 @@ def start_wandb(args: Namespace, setting: str):
         return None
     try:
         return wandb.init(project=os.environ.get('WANDB_PROJECT', 'SVPNet'), entity=os.environ.get('WANDB_ENTITY'),
-                          name=setting, config=vars(args))
+                          name=setting, config=vars(args), group=args.run_type,
+                          tags=[args.run_type] + ([args.des] if args.des else []))
     except Exception as e:
         print('wandb not started ({}), run is not logged to wandb'.format(e))
         return None
