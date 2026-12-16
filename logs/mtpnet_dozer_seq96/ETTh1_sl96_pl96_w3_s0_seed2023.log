@@ -1,0 +1,118 @@
+Args in experiment:
+{
+    "H_depth": 5,
+    "ala_type": "False",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "ETTh1",
+    "data_dim": 7,
+    "data_path": "ETT-data/ETTh1.csv",
+    "data_split": [
+        8640,
+        2880,
+        2880
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "desktop_idx": 5,
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 0,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 5e-05,
+    "load_pretrained_model": false,
+    "local_window": 3,
+    "loss": "L1",
+    "lradj": "CosineAnnealing",
+    "mode": "finetune",
+    "model": "MTPNet",
+    "model_id": "test",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": [
+        4,
+        8,
+        12,
+        24,
+        48
+    ],
+    "patience": 5,
+    "pred_len": 96,
+    "rand_rate": 0.1,
+    "root_path": "./data/dataset/",
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 0,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "vary_len": 1
+}
+Use GPU: cuda:0
+>>>>>>>start training : finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st0_seed2023>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+Epoch:   1, Steps: 265, cost time: 238.49 | Train Loss: 0.4793 Vali Loss: 0.6037 Test Loss: 0.4239
+Validation loss decreased (inf --> 0.603697).  Saving model ...
+Epoch:   2, Steps: 265, cost time: 242.74 | Train Loss: 0.4330 Vali Loss: 0.5923 Test Loss: 0.4082
+Validation loss decreased (0.603697 --> 0.592302).  Saving model ...
+Epoch:   3, Steps: 265, cost time: 231.37 | Train Loss: 0.4261 Vali Loss: 0.5823 Test Loss: 0.4004
+Validation loss decreased (0.592302 --> 0.582298).  Saving model ...
+Epoch:   4, Steps: 265, cost time: 236.84 | Train Loss: 0.4185 Vali Loss: 0.5684 Test Loss: 0.3951
+Validation loss decreased (0.582298 --> 0.568407).  Saving model ...
+Epoch:   5, Steps: 265, cost time: 238.18 | Train Loss: 0.4133 Vali Loss: 0.5574 Test Loss: 0.3905
+Validation loss decreased (0.568407 --> 0.557449).  Saving model ...
+Epoch:   6, Steps: 265, cost time: 234.91 | Train Loss: 0.4089 Vali Loss: 0.5572 Test Loss: 0.3904
+Validation loss decreased (0.557449 --> 0.557207).  Saving model ...
+Epoch:   7, Steps: 265, cost time: 233.97 | Train Loss: 0.4062 Vali Loss: 0.5539 Test Loss: 0.3894
+Validation loss decreased (0.557207 --> 0.553949).  Saving model ...
+Epoch:   8, Steps: 265, cost time: 229.38 | Train Loss: 0.4044 Vali Loss: 0.5481 Test Loss: 0.3899
+Validation loss decreased (0.553949 --> 0.548140).  Saving model ...
+Epoch:   9, Steps: 265, cost time: 234.29 | Train Loss: 0.4030 Vali Loss: 0.5483 Test Loss: 0.3893
+EarlyStopping counter: 1 out of 5
+Epoch:  10, Steps: 265, cost time: 233.64 | Train Loss: 0.4015 Vali Loss: 0.5452 Test Loss: 0.3892
+Validation loss decreased (0.548140 --> 0.545221).  Saving model ...
+Epoch:  11, Steps: 265, cost time: 232.31 | Train Loss: 0.3999 Vali Loss: 0.5459 Test Loss: 0.3893
+EarlyStopping counter: 1 out of 5
+Epoch:  12, Steps: 265, cost time: 235.82 | Train Loss: 0.3987 Vali Loss: 0.5452 Test Loss: 0.3900
+Validation loss decreased (0.545221 --> 0.545154).  Saving model ...
+Epoch:  13, Steps: 265, cost time: 231.53 | Train Loss: 0.3981 Vali Loss: 0.5488 Test Loss: 0.3891
+EarlyStopping counter: 1 out of 5
+Epoch:  14, Steps: 265, cost time: 225.66 | Train Loss: 0.3974 Vali Loss: 0.5488 Test Loss: 0.3885
+EarlyStopping counter: 2 out of 5
+Epoch:  15, Steps: 265, cost time: 225.90 | Train Loss: 0.3963 Vali Loss: 0.5455 Test Loss: 0.3886
+EarlyStopping counter: 3 out of 5
+Epoch:  16, Steps: 265, cost time: 229.59 | Train Loss: 0.3957 Vali Loss: 0.5442 Test Loss: 0.3892
+Validation loss decreased (0.545154 --> 0.544188).  Saving model ...
+Epoch:  17, Steps: 265, cost time: 229.37 | Train Loss: 0.3959 Vali Loss: 0.5453 Test Loss: 0.3889
+EarlyStopping counter: 1 out of 5
+Epoch:  18, Steps: 265, cost time: 228.75 | Train Loss: 0.3955 Vali Loss: 0.5455 Test Loss: 0.3891
+EarlyStopping counter: 2 out of 5
+Epoch:  19, Steps: 265, cost time: 219.48 | Train Loss: 0.3953 Vali Loss: 0.5420 Test Loss: 0.3888
+Validation loss decreased (0.544188 --> 0.541964).  Saving model ...
+Epoch:  20, Steps: 265, cost time: 222.71 | Train Loss: 0.3950 Vali Loss: 0.5475 Test Loss: 0.3888
+EarlyStopping counter: 1 out of 5
+>>>>>>>testing : finetune_MTPNet_ETTh1_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw3_st0_seed2023<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2784, 96, 7) (2784, 96, 7)
+mse:0.3820941150188446, mae:0.3887549936771393
+Finished Training

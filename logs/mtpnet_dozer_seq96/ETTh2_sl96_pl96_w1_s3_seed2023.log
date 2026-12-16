@@ -1,0 +1,127 @@
+Args in experiment:
+{
+    "H_depth": 5,
+    "ala_type": "False",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "ETTh2",
+    "data_dim": 7,
+    "data_path": "ETT-data/ETTh2.csv",
+    "data_split": [
+        8640,
+        2880,
+        2880
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "desktop_idx": 5,
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 0,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 5e-05,
+    "load_pretrained_model": false,
+    "local_window": 1,
+    "loss": "L1",
+    "lradj": "CosineAnnealing",
+    "mode": "finetune",
+    "model": "MTPNet",
+    "model_id": "test",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": [
+        4,
+        8,
+        12,
+        24,
+        48
+    ],
+    "patience": 5,
+    "pred_len": 96,
+    "rand_rate": 0.1,
+    "root_path": "./data/dataset/",
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 3,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "vary_len": 1
+}
+Use GPU: cuda:0
+>>>>>>>start training : finetune_MTPNet_ETTh2_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st3_seed2023>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+Epoch:   1, Steps: 265, cost time: 143.45 | Train Loss: 0.4031 Vali Loss: 0.3422 Test Loss: 0.3638
+Validation loss decreased (inf --> 0.342231).  Saving model ...
+Epoch:   2, Steps: 265, cost time: 143.07 | Train Loss: 0.3823 Vali Loss: 0.3307 Test Loss: 0.3484
+Validation loss decreased (0.342231 --> 0.330732).  Saving model ...
+Epoch:   3, Steps: 265, cost time: 142.95 | Train Loss: 0.3636 Vali Loss: 0.3178 Test Loss: 0.3381
+Validation loss decreased (0.330732 --> 0.317828).  Saving model ...
+Epoch:   4, Steps: 265, cost time: 138.59 | Train Loss: 0.3561 Vali Loss: 0.3167 Test Loss: 0.3365
+Validation loss decreased (0.317828 --> 0.316661).  Saving model ...
+Epoch:   5, Steps: 265, cost time: 143.50 | Train Loss: 0.3530 Vali Loss: 0.3169 Test Loss: 0.3350
+EarlyStopping counter: 1 out of 5
+Epoch:   6, Steps: 265, cost time: 139.48 | Train Loss: 0.3517 Vali Loss: 0.3127 Test Loss: 0.3342
+Validation loss decreased (0.316661 --> 0.312704).  Saving model ...
+Epoch:   7, Steps: 265, cost time: 141.29 | Train Loss: 0.3498 Vali Loss: 0.3148 Test Loss: 0.3338
+EarlyStopping counter: 1 out of 5
+Epoch:   8, Steps: 265, cost time: 140.87 | Train Loss: 0.3478 Vali Loss: 0.3163 Test Loss: 0.3366
+EarlyStopping counter: 2 out of 5
+Epoch:   9, Steps: 265, cost time: 142.27 | Train Loss: 0.3464 Vali Loss: 0.3130 Test Loss: 0.3341
+EarlyStopping counter: 3 out of 5
+Epoch:  10, Steps: 265, cost time: 141.10 | Train Loss: 0.3455 Vali Loss: 0.3152 Test Loss: 0.3341
+EarlyStopping counter: 4 out of 5
+Traceback (most recent call last):
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/run.py", line 231, in <module>
+    main()
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/run.py", line 161, in main
+    exp.train(setting)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/exp/exp_main.py", line 83, in train
+    outputs, batch_y = process_one_batch(self.model, batch_x, batch_y, self.args)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/utils/tools.py", line 176, in process_one_batch
+    outputs = model(batch_x, dec_inp)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/models/MTPNet.py", line 64, in forward
+    encoder_output = self.encoder_seasonal(x_enc)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/models/MTPNet_EncDec.py", line 105, in forward
+    encoder_output, attns = self.encoder_blocks[i](patches)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/models/Attentions/Transformer_EncDec.py", line 65, in forward
+    x, attn = attn_layer(x, attn_mask=attn_mask)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/models/Attentions/Transformer_EncDec.py", line 32, in forward
+    new_x, attn = self.attention(
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/models/Attentions/dozer_attention.py", line 118, in forward
+    out, attn = self.inner_attention(
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/sgf.edubear.net/as235s/MTPNet_exp/MTPNet/models/Attentions/dozer_attention.py", line 73, in forward
+    seleted_keys_idxs = rearrange(sparse_mask[i, :].nonzero(), 'dim1 dim2 -> (dim1 dim2)')
+KeyboardInterrupt

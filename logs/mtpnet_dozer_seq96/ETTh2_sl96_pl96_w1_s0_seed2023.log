@@ -1,0 +1,101 @@
+Args in experiment:
+{
+    "H_depth": 5,
+    "ala_type": "False",
+    "batch_size": 32,
+    "checkpoints": "./checkpoints/",
+    "d_ff": 32,
+    "data": "ETTh2",
+    "data_dim": 7,
+    "data_path": "ETT-data/ETTh2.csv",
+    "data_split": [
+        8640,
+        2880,
+        2880
+    ],
+    "decoder_depth": 1,
+    "decoder_embed_dim": 8,
+    "desktop_idx": 5,
+    "devices": "0",
+    "dropout": 0.2,
+    "embed_dim": 8,
+    "encoder_depth": 2,
+    "features": "M",
+    "gpu": 0,
+    "is_training": 1,
+    "itr": 1,
+    "label_len": 96,
+    "learning_rate": 5e-05,
+    "load_pretrained_model": false,
+    "local_window": 1,
+    "loss": "L1",
+    "lradj": "CosineAnnealing",
+    "mode": "finetune",
+    "model": "MTPNet",
+    "model_id": "test",
+    "moving_avg": [
+        13,
+        17
+    ],
+    "n_heads": 4,
+    "num_workers": 0,
+    "output_attention": false,
+    "patch_size": [
+        4,
+        8,
+        12,
+        24,
+        48
+    ],
+    "patience": 5,
+    "pred_len": 96,
+    "rand_rate": 0.1,
+    "root_path": "./data/dataset/",
+    "seed": 2023,
+    "seq_len": 96,
+    "stride": 0,
+    "train_epochs": 20,
+    "trend_patch_size": [
+        24
+    ],
+    "use_amp": false,
+    "use_gpu": true,
+    "use_multi_gpu": false,
+    "variate_d_ff": 256,
+    "variate_d_model": 128,
+    "variate_layers": 1,
+    "vary_len": 1
+}
+Use GPU: cuda:0
+>>>>>>>start training : finetune_MTPNet_ETTh2_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st0_seed2023>>>>>>>>>>>>>>>>>>>>>>>>>>
+train 8449
+val 2785
+test 2785
+Epoch:   1, Steps: 265, cost time: 122.88 | Train Loss: 0.4031 Vali Loss: 0.3422 Test Loss: 0.3638
+Validation loss decreased (inf --> 0.342249).  Saving model ...
+Epoch:   2, Steps: 265, cost time: 113.02 | Train Loss: 0.3823 Vali Loss: 0.3308 Test Loss: 0.3484
+Validation loss decreased (0.342249 --> 0.330755).  Saving model ...
+Epoch:   3, Steps: 265, cost time: 115.12 | Train Loss: 0.3636 Vali Loss: 0.3179 Test Loss: 0.3381
+Validation loss decreased (0.330755 --> 0.317873).  Saving model ...
+Epoch:   4, Steps: 265, cost time: 115.26 | Train Loss: 0.3561 Vali Loss: 0.3167 Test Loss: 0.3365
+Validation loss decreased (0.317873 --> 0.316687).  Saving model ...
+Epoch:   5, Steps: 265, cost time: 114.36 | Train Loss: 0.3530 Vali Loss: 0.3169 Test Loss: 0.3350
+EarlyStopping counter: 1 out of 5
+Epoch:   6, Steps: 265, cost time: 113.29 | Train Loss: 0.3517 Vali Loss: 0.3127 Test Loss: 0.3342
+Validation loss decreased (0.316687 --> 0.312695).  Saving model ...
+Epoch:   7, Steps: 265, cost time: 110.34 | Train Loss: 0.3498 Vali Loss: 0.3148 Test Loss: 0.3338
+EarlyStopping counter: 1 out of 5
+Epoch:   8, Steps: 265, cost time: 127.26 | Train Loss: 0.3478 Vali Loss: 0.3163 Test Loss: 0.3367
+EarlyStopping counter: 2 out of 5
+Epoch:   9, Steps: 265, cost time: 125.10 | Train Loss: 0.3464 Vali Loss: 0.3130 Test Loss: 0.3341
+EarlyStopping counter: 3 out of 5
+Epoch:  10, Steps: 265, cost time: 120.22 | Train Loss: 0.3455 Vali Loss: 0.3152 Test Loss: 0.3341
+EarlyStopping counter: 4 out of 5
+Epoch:  11, Steps: 265, cost time: 120.72 | Train Loss: 0.3446 Vali Loss: 0.3160 Test Loss: 0.3348
+EarlyStopping counter: 5 out of 5
+Early stopping
+>>>>>>>testing : finetune_MTPNet_ETTh2_ftM_sl96_ll96_pl96_segl[4, 8, 12, 24, 48]_dm8_Hlvl5_nh4_el2_dl1_df1_lw1_st0_seed2023<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+test 2785
+test shape: (2784, 96, 7) (2784, 96, 7)
+mse:0.2856487035751343, mae:0.3342002332210541
+Finished Training
