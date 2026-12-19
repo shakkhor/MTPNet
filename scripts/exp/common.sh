@@ -2,6 +2,10 @@
 # A dataset script sets its defaults with ${var:-value} and then sources this file,
 # so any setting can be overridden from the command line, e.g.
 #   gpu=1 lr=5e-5 patch_size='24, 48' pred_lens='96 720' bash scripts/exp/ETTh1.sh
+# Limit CPU threads per job: babbage is shared, and many 16-thread jobs fight over the cores.
+# Override with e.g. OMP_NUM_THREADS=8 bash scripts/exp/ETTh1.sh
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
+export MKL_NUM_THREADS=${MKL_NUM_THREADS:-$OMP_NUM_THREADS}
 seeds=(${seeds:-2023})
 model=${model:-SVPNet}
 run_type=${run_type:-exp}
@@ -15,7 +19,7 @@ vary_len=${vary_len:-1}
 batch_size=${batch_size:-32}
 pred_lens=(${pred_lens:-96 192 336 720})
 
-echo "data=$data gpu=$gpu loss=$loss lr=$lr patch_size=[$patch_size] local_window=$local_window stride=$stride pred_lens=${pred_lens[*]} seeds=${seeds[*]}"
+echo "threads=$OMP_NUM_THREADS data=$data gpu=$gpu loss=$loss lr=$lr patch_size=[$patch_size] local_window=$local_window stride=$stride pred_lens=${pred_lens[*]} seeds=${seeds[*]}"
 
 # shellcheck disable=SC2068
 for seed in ${seeds[@]}
