@@ -23,7 +23,10 @@ do
   for pred_len in ${pred_lens[@]}
   do
       echo "seed $seed, pred_len $pred_len"
-      python run.py --seed $seed --data $data --model $model --batch_size $batch_size --moving_avg "$moving_avg" \
+      # optional smaller batch for the longest horizon (memory), e.g. batch_size_720=16
+      bs=$batch_size
+      if [ "$pred_len" = 720 ] && [ -n "$batch_size_720" ]; then bs=$batch_size_720; fi
+      python run.py --seed $seed --data $data --model $model --batch_size $bs --moving_avg "$moving_avg" \
       --seq_len $seq_len --label_len $label_len --pred_len $pred_len --embed_dim $embed_dim \
       --learning_rate $lr --patch_size "$patch_size" --local_window $local_window --stride $stride --vary_len $vary_len \
       --loss $loss --gpu $gpu --run_type $run_type
