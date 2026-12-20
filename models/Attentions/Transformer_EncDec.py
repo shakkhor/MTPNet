@@ -14,15 +14,50 @@ class DWConv(nn.Module):
         #x = x.transpose(1, 2)
         return x
 
+class FactorizedFFN(nn.Module):
+    """Feed-forward for tokens that are a patch of seg_len steps with embed_dim features each, flattened as
+    (seg_len embed_dim). The dense feed-forward mixes all seg_len*embed_dim numbers at once, with weights that
+    grow with seg_len squared. This one mixes along one axis at a time:
+      time mixing:    an MLP over the seg_len steps, per feature (weights shared across features)
+      feature mixing: an MLP over the embed_dim features, per step (weights shared across steps)
+    The depthwise convolution across neighbouring tokens of the dense version is kept, on the time hidden layer.
+    """
+    def __init__(self, seg_len, embed_dim, expansion=4, dropout=0.1, activation="relu"):
+        super(FactorizedFFN, self).__init__()
+        self.seg_len, self.embed_dim = seg_len, embed_dim
+        self.time_in = nn.Linear(seg_len, expansion * seg_len)
+        self.time_out = nn.Linear(expansion * seg_len, seg_len)
+        self.dwconv = DWConv(expansion * seg_len * embed_dim)
+        self.feat_in = nn.Linear(embed_dim, expansion * embed_dim)
+        self.feat_out = nn.Linear(expansion * embed_dim, embed_dim)
+        self.dropout = nn.Dropout(dropout)
+        self.activation = F.relu if activation == "relu" else F.gelu
+
+    def forward(self, x):
+        # x [B, N, seg_len*embed_dim], N tokens
+        B, N, _ = x.shape
+        x = x.reshape(B, N, self.seg_len, self.embed_dim)
+        # time mixing: [B, N, embed_dim, seg_len] -> hidden [B, N, embed_dim, expansion*seg_len]
+        y = self.dropout(self.activation(self.time_in(x.transpose(-1, -2))))
+        y = self.dwconv(y.reshape(B, N, -1).transpose(1, 2)).transpose(1, 2).reshape(B, N, self.embed_dim, -1)
+        y = self.dropout(self.time_out(y)).transpose(-1, -2)  # [B, N, seg_len, embed_dim]
+        # feature mixing, with its own residual so each step keeps its time-mixed values
+        y = y + self.dropout(self.feat_out(self.dropout(self.activation(self.feat_in(y)))))
+        return y.reshape(B, N, -1)
+
+
 class EncoderLayer(nn.Module):
-    def __init__(self, attention, d_model, d_ff=None, dropout=0.1, activation="relu"):
+    def __init__(self, attention, d_model, d_ff=None, dropout=0.1, activation="relu", ffn=None):
+        """ffn: optional feed-forward module that replaces the dense one (conv1, dwconv, conv2)."""
         super(EncoderLayer, self).__init__()
         d_ff = d_ff or 4 * d_model
         self.attention = attention
-        self.conv1 = nn.Conv1d(in_channels=d_model, out_channels=d_ff, kernel_size=1)
-        self.conv2 = nn.Conv1d(in_channels=d_ff, out_channels=d_model, kernel_size=1)
-        # DWconv
-        self.dwconv = DWConv(d_ff)
+        self.ffn = ffn
+        if ffn is None:
+            self.conv1 = nn.Conv1d(in_channels=d_model, out_channels=d_ff, kernel_size=1)
+            self.conv2 = nn.Conv1d(in_channels=d_ff, out_channels=d_model, kernel_size=1)
+            # DWconv
+            self.dwconv = DWConv(d_ff)
         self.norm1 = nn.LayerNorm(d_model)
         self.norm2 = nn.LayerNorm(d_model)
         self.dropout = nn.Dropout(dropout)
@@ -36,9 +71,12 @@ class EncoderLayer(nn.Module):
         x = x + self.dropout(new_x)
 
         y = x = self.norm1(x)
-        y = self.dropout(self.activation(self.conv1(y.transpose(-1, 1))))
-        y = self.dwconv(y)
-        y = self.dropout(self.conv2(y).transpose(-1, 1))
+        if self.ffn is not None:
+            y = self.ffn(y)
+        else:
+            y = self.dropout(self.activation(self.conv1(y.transpose(-1, 1))))
+            y = self.dwconv(y)
+            y = self.dropout(self.conv2(y).transpose(-1, 1))
         y = self.norm2(x + y)
         return y, attn
 

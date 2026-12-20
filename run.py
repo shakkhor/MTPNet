@@ -42,6 +42,8 @@ def main():
     parser.add_argument('--encoder_depth', type=int, default=2, help='number of encoder layers')
     parser.add_argument('--decoder_depth', type=int, default=1, help='number of decoder layers')
     parser.add_argument('--d_ff', type=int, default=32, help='dimension of MLP in transformer')
+    parser.add_argument('--ffn', type=str, default='dense', choices=['dense', 'factorized'],
+                        help='encoder feed-forward of SVPNet: dense over the whole patch token, or factorized into an MLP over the steps and one over the features')
     parser.add_argument('--patch_size', type=str, default='12, 24', help='patch sizes of hierarchical architecture, one level per size')
     parser.add_argument('--trend_patch_size', type=str, default='24', help='patch sizes of Trend hierarchical architecture')
     parser.add_argument('--moving_avg', type=str, default='13, 17', help='window size of moving average')
@@ -198,7 +200,7 @@ def get_settings(args: Namespace) -> str:
         1,
         args.local_window,
         args.stride,
-        args.seed)
+        args.seed) + ('_ffn{}'.format(args.ffn) if getattr(args, 'ffn', 'dense') != 'dense' else '')
 
 
 if __name__ == "__main__":

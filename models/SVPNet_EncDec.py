@@ -4,7 +4,7 @@ from torch import nn
 from einops import rearrange
 
 from models.Attentions.SelfAttention_Family import AttentionLayer, FullAttention
-from models.Attentions.Transformer_EncDec import Encoder, EncoderLayer
+from models.Attentions.Transformer_EncDec import Encoder, EncoderLayer, FactorizedFFN
 from models.Attentions.dozer_attention import DozerAttentionLayer, DozerAttention
 
 from models.build_model_util import DI_embedding, TS_Segment
@@ -46,7 +46,12 @@ class SVPNet_Encoder(nn.Module):
                         d_model=d_model_lvl,
                         d_ff=dff_lvl,
                         dropout=configs.dropout,
-                        activation=configs.activation
+                        activation=configs.activation,
+                        # dense: one MLP over the whole flattened patch (width grows with the patch size);
+                        # factorized: an MLP over the steps and one over the features of each step
+                        ffn=FactorizedFFN(H_patch_size, configs.embed_dim, configs.d_ff // configs.embed_dim,
+                                          configs.dropout, configs.activation)
+                        if configs.ffn == 'factorized' else None
                     ) for l in range(configs.encoder_depth)
                     ],
                     norm_layer=None
