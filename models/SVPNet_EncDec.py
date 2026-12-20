@@ -49,7 +49,7 @@ class SVPNet_Encoder(nn.Module):
                         activation=configs.activation,
                         # dense: one MLP over the whole flattened patch (width grows with the patch size);
                         # factorized: an MLP over the steps and one over the features of each step
-                        ffn=FactorizedFFN(H_patch_size, configs.embed_dim, configs.d_ff // configs.embed_dim,
+                        ffn=FactorizedFFN(H_patch_size, configs.embed_dim, configs.d_ff / configs.embed_dim,
                                           configs.dropout, configs.activation)
                         if configs.ffn == 'factorized' else None
                     ) for l in range(configs.encoder_depth)

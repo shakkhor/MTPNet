@@ -23,13 +23,16 @@ class FactorizedFFN(nn.Module):
     The depthwise convolution across neighbouring tokens of the dense version is kept, on the time hidden layer.
     """
     def __init__(self, seg_len, embed_dim, expansion=4, dropout=0.1, activation="relu"):
+        """expansion: hidden width over input width, as in the dense version (d_ff / embed_dim); may be below 1."""
         super(FactorizedFFN, self).__init__()
         self.seg_len, self.embed_dim = seg_len, embed_dim
-        self.time_in = nn.Linear(seg_len, expansion * seg_len)
-        self.time_out = nn.Linear(expansion * seg_len, seg_len)
-        self.dwconv = DWConv(expansion * seg_len * embed_dim)
-        self.feat_in = nn.Linear(embed_dim, expansion * embed_dim)
-        self.feat_out = nn.Linear(expansion * embed_dim, embed_dim)
+        time_hidden = max(1, round(expansion * seg_len))
+        feat_hidden = max(1, round(expansion * embed_dim))
+        self.time_in = nn.Linear(seg_len, time_hidden)
+        self.time_out = nn.Linear(time_hidden, seg_len)
+        self.dwconv = DWConv(time_hidden * embed_dim)
+        self.feat_in = nn.Linear(embed_dim, feat_hidden)
+        self.feat_out = nn.Linear(feat_hidden, embed_dim)
         self.dropout = nn.Dropout(dropout)
         self.activation = F.relu if activation == "relu" else F.gelu
 
