@@ -73,6 +73,12 @@ def main():
     parser.add_argument('--variate_pos_embed', type=int, default=1,
                         help='1 adds a learnable positional encoding to the variate attention tokens, 0 turns it off')
 
+    # ablation switches, all on for the full model
+    parser.add_argument('--use_variate_mixer', type=int, default=1, help='1 runs the Variate Mixer, 0 skips it')
+    parser.add_argument('--attn_type', type=str, default='dozer', choices=['dozer', 'full'],
+                        help='encoder attention: dozer (local + strided pattern) or full')
+    parser.add_argument('--des', type=str, default='', help='variant tag; added to the run name and checkpoint folder')
+
     parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
                         help='kind of run, used to filter runs in wandb: main results, ablation, or exp (trials)')
 
@@ -200,7 +206,8 @@ def get_settings(args: Namespace) -> str:
         1,
         args.local_window,
         args.stride,
-        args.seed) + ('_ffn{}'.format(args.ffn) if getattr(args, 'ffn', 'dense') != 'dense' else '')
+        args.seed) + ('_ffn{}'.format(args.ffn) if getattr(args, 'ffn', 'dense') != 'dense' else '') \
+        + ('_{}'.format(args.des) if getattr(args, 'des', '') else '')
 
 
 if __name__ == "__main__":

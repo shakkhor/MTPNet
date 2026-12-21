@@ -35,6 +35,13 @@ class SVPNet_Encoder(nn.Module):
             self.encoder_blocks.append(
                 Encoder(
                     [EncoderLayer(
+                        # ablation switch: attn_type 'full' replaces the Dozer pattern with full attention
+                        AttentionLayer(
+                            FullAttention(False, attention_dropout=configs.dropout,
+                                          output_attention=configs.output_attention),
+                            d_model_lvl,
+                            configs.n_heads)
+                        if getattr(configs, 'attn_type', 'dozer') == 'full' else
                         DozerAttentionLayer(
                             DozerAttention(configs.local_window, configs.stride,
                                                            configs.vary_len, self.encoder_segments[i].seg_num,

@@ -21,8 +21,12 @@ batch_size=${batch_size:-32}
 pred_lens=(${pred_lens:-96 192 336 720})
 ffn=${ffn:-dense}
 dropout=${dropout:-0.2}
+# ablation switches (scripts/ablation/run.sh sets them); defaults are the full model
+use_variate_mixer=${use_variate_mixer:-1}
+attn_type=${attn_type:-dozer}
+des=${des:-}
 
-echo "threads=$OMP_NUM_THREADS data=$data gpu=$gpu loss=$loss lr=$lr patch_size=[$patch_size] local_window=$local_window stride=$stride ffn=$ffn dropout=$dropout pred_lens=${pred_lens[*]} seeds=${seeds[*]}"
+echo "threads=$OMP_NUM_THREADS data=$data gpu=$gpu loss=$loss lr=$lr patch_size=[$patch_size] local_window=$local_window stride=$stride ffn=$ffn dropout=$dropout use_variate_mixer=$use_variate_mixer attn_type=$attn_type des=$des pred_lens=${pred_lens[*]} seeds=${seeds[*]}"
 
 # shellcheck disable=SC2068
 for seed in ${seeds[@]}
@@ -36,6 +40,7 @@ do
       python run.py --seed $seed --data $data --model $model --batch_size $bs --moving_avg "$moving_avg" \
       --seq_len $seq_len --label_len $label_len --pred_len $pred_len --embed_dim $embed_dim \
       --learning_rate $lr --patch_size "$patch_size" --local_window $local_window --stride $stride --vary_len $vary_len \
-      --loss $loss --gpu $gpu --run_type $run_type --ffn $ffn --dropout $dropout
+      --loss $loss --gpu $gpu --run_type $run_type --ffn $ffn --dropout $dropout \
+      --use_variate_mixer $use_variate_mixer --attn_type $attn_type ${des:+--des "$des"}
   done
 done

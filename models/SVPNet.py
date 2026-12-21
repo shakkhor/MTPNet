@@ -46,11 +46,14 @@ class Model(nn.Module):
 
         # Cross-variate attention (iTransformer-style)
         # Tokens are one variate at one scale, length embed_dim*seq_len
-        self.variate_mixer = VariateMixer(self.embed_dim * configs.seq_len, configs.variate_d_model, configs.n_heads,
-                                          configs.variate_d_ff, configs.variate_layers,
-                                          configs.dropout)
+        # ablation switch: use_variate_mixer=0 skips it (and its positional encoding)
+        self.use_variate_mixer = bool(getattr(configs, 'use_variate_mixer', 1))
+        if self.use_variate_mixer:
+            self.variate_mixer = VariateMixer(self.embed_dim * configs.seq_len, configs.variate_d_model,
+                                              configs.n_heads, configs.variate_d_ff, configs.variate_layers,
+                                              configs.dropout)
         # Learnable positional encoding, one vector per token (variate x scale): (1, s*ts_d, d*seq_len)
-        self.use_variate_pos_embed = bool(configs.variate_pos_embed)
+        self.use_variate_pos_embed = self.use_variate_mixer and bool(configs.variate_pos_embed)
         if self.use_variate_pos_embed:
             self.variate_pos_embed = nn.Parameter(
                 torch.zeros(1, self.encoder_seasonal.H_depth * self.in_channel, self.embed_dim * configs.seq_len))
@@ -83,7 +86,8 @@ class Model(nn.Module):
         if self.use_variate_pos_embed:
             final_predict = final_predict + self.variate_pos_embed
         # apply variate mixer here for multi scale
-        final_predict = self.variate_mixer(final_predict)
+        if self.use_variate_mixer:
+            final_predict = self.variate_mixer(final_predict)
         # back to scales stacked on the channel axis: 32 14 8*96 -> 32 2*8 96 7
         final_predict = rearrange(final_predict, 'b (s ts_d) (d seq_len) -> b (s d) seq_len ts_d',
                                   ts_d=self.in_channel, d=self.embed_dim)
