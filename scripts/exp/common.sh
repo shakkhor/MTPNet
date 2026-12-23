@@ -28,9 +28,14 @@ linear_trend=${linear_trend:-0}
 decomp=${decomp:-1}
 attn_proj=${attn_proj:-dense}
 attn_rank=${attn_rank:-1}
+mixer_pos=${mixer_pos:-after}
+variate_layers=${variate_layers:-1}
+variate_d_model=${variate_d_model:-128}
+variate_d_ff=${variate_d_ff:-256}
+encoder_depth=${encoder_depth:-2}
 des=${des:-}
 
-echo "threads=$OMP_NUM_THREADS data=$data gpu=$gpu loss=$loss lr=$lr patch_size=[$patch_size] local_window=$local_window stride=$stride ffn=$ffn dropout=$dropout use_variate_mixer=$use_variate_mixer attn_type=$attn_type linear_trend=$linear_trend decomp=$decomp attn_proj=$attn_proj attn_rank=$attn_rank des=$des pred_lens=${pred_lens[*]} seeds=${seeds[*]}"
+echo "threads=$OMP_NUM_THREADS data=$data gpu=$gpu loss=$loss lr=$lr patch_size=[$patch_size] local_window=$local_window stride=$stride ffn=$ffn dropout=$dropout use_variate_mixer=$use_variate_mixer attn_type=$attn_type linear_trend=$linear_trend decomp=$decomp attn_proj=$attn_proj attn_rank=$attn_rank mixer_pos=$mixer_pos variate_layers=$variate_layers variate_d_model=$variate_d_model variate_d_ff=$variate_d_ff encoder_depth=$encoder_depth des=$des pred_lens=${pred_lens[*]} seeds=${seeds[*]}"
 
 # shellcheck disable=SC2068
 for seed in ${seeds[@]}
@@ -45,6 +50,6 @@ do
       --seq_len $seq_len --label_len $label_len --pred_len $pred_len --embed_dim $embed_dim \
       --learning_rate $lr --patch_size "$patch_size" --local_window $local_window --stride $stride --vary_len $vary_len \
       --loss $loss --gpu $gpu --run_type $run_type --ffn $ffn --dropout $dropout \
-      --use_variate_mixer $use_variate_mixer --attn_type $attn_type --linear_trend $linear_trend --decomp $decomp --attn_proj $attn_proj --attn_rank $attn_rank ${des:+--des "$des"}
+      --use_variate_mixer $use_variate_mixer --attn_type $attn_type --linear_trend $linear_trend --decomp $decomp --attn_proj $attn_proj --attn_rank $attn_rank --mixer_pos $mixer_pos --variate_layers $variate_layers --variate_d_model $variate_d_model --variate_d_ff $variate_d_ff --encoder_depth $encoder_depth ${des:+--des "$des"}
   done
 done

@@ -49,7 +49,16 @@ class Model(nn.Module):
         # Cross-variate attention (iTransformer-style)
         # Tokens are one variate at one scale, length embed_dim*seq_len
         # ablation switch: use_variate_mixer=0 skips it (and its positional encoding)
-        self.use_variate_mixer = bool(getattr(configs, 'use_variate_mixer', 1))
+        # mixer_pos: 'after' the encoders (main model), 'before' them on the normalized input (each variate's
+        # look-back is one token, as in iTransformer), or 'both'. The input mixer adds a zero-initialized residual,
+        # so it starts as the model without it.
+        mixer_on = bool(getattr(configs, 'use_variate_mixer', 1))
+        mixer_pos = getattr(configs, 'mixer_pos', 'after')
+        self.use_variate_mixer = mixer_on and mixer_pos in ('after', 'both')
+        self.use_input_mixer = mixer_on and mixer_pos in ('before', 'both')
+        if self.use_input_mixer:
+            self.variate_mixer_in = VariateMixer(configs.seq_len, configs.variate_d_model, configs.n_heads,
+                                                 configs.variate_d_ff, configs.variate_layers, configs.dropout)
         if self.use_variate_mixer:
             self.variate_mixer = VariateMixer(self.embed_dim * configs.seq_len, configs.variate_d_model,
                                               configs.n_heads, configs.variate_d_ff, configs.variate_layers,
@@ -77,6 +86,9 @@ class Model(nn.Module):
                 enc_self_mask=None, dec_self_mask=None, dec_enc_mask=None
                 ) -> torch.tensor:
         x_enc = self.revin_layer(x_enc, 'norm')
+        if self.use_input_mixer:
+            x_enc = rearrange(self.variate_mixer_in(rearrange(x_enc, 'b seq_len ts_d -> b ts_d seq_len')),
+                              'b ts_d seq_len -> b seq_len ts_d')
         if self.use_decomp:
             x_enc, trend_enc = self.decomp_multi(x_enc)
 

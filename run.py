@@ -85,6 +85,8 @@ def main():
                         help='Q/K/V/out projections of the encoder attention: dense, or factorized into a map over the steps and one over the features')
     parser.add_argument('--attn_rank', type=int, default=1,
                         help='with attn_proj=factorized: number of (time map x feature map) terms summed in each projection')
+    parser.add_argument('--mixer_pos', type=str, default='after', choices=['after', 'before', 'both'],
+                        help='Variate Mixer after the encoders (main model), before them on the normalized input, or both')
     parser.add_argument('--des', type=str, default='', help='variant tag; added to the run name and checkpoint folder')
 
     parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
@@ -220,6 +222,10 @@ def get_settings(args: Namespace) -> str:
            and getattr(args, 'attn_rank', 1) != 1 else '') \
         + ('_lintrend' if getattr(args, 'linear_trend', 0) else '') \
         + ('_nodecomp' if not getattr(args, 'decomp', 1) else '') \
+        + ('_mix{}'.format(args.mixer_pos) if getattr(args, 'mixer_pos', 'after') != 'after' else '') \
+        + ('_vl{}'.format(args.variate_layers) if getattr(args, 'variate_layers', 1) != 1 else '') \
+        + ('_vd{}'.format(args.variate_d_model) if getattr(args, 'variate_d_model', 128) != 128 else '') \
+        + ('_vff{}'.format(args.variate_d_ff) if getattr(args, 'variate_d_ff', 256) != 256 else '') \
         + ('_{}'.format(args.des) if getattr(args, 'des', '') else '')
 
 
