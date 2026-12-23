@@ -83,6 +83,8 @@ def main():
                         help='1: moving-average decomposition with seasonal and trend encoders (main model); 0: one encoder on the normalized input')
     parser.add_argument('--attn_proj', type=str, default='dense', choices=['dense', 'factorized'],
                         help='Q/K/V/out projections of the encoder attention: dense, or factorized into a map over the steps and one over the features')
+    parser.add_argument('--attn_rank', type=int, default=1,
+                        help='with attn_proj=factorized: number of (time map x feature map) terms summed in each projection')
     parser.add_argument('--des', type=str, default='', help='variant tag; added to the run name and checkpoint folder')
 
     parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
@@ -214,6 +216,8 @@ def get_settings(args: Namespace) -> str:
         args.stride,
         args.seed) + ('_ffn{}'.format(args.ffn) if getattr(args, 'ffn', 'dense') != 'dense' else '') \
         + ('_attnfactorized' if getattr(args, 'attn_proj', 'dense') != 'dense' else '') \
+        + ('r{}'.format(args.attn_rank) if getattr(args, 'attn_proj', 'dense') != 'dense'
+           and getattr(args, 'attn_rank', 1) != 1 else '') \
         + ('_lintrend' if getattr(args, 'linear_trend', 0) else '') \
         + ('_nodecomp' if not getattr(args, 'decomp', 1) else '') \
         + ('_{}'.format(args.des) if getattr(args, 'des', '') else '')

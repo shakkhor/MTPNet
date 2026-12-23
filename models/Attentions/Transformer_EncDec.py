@@ -51,31 +51,38 @@ class FactorizedFFN(nn.Module):
 
 class FactorizedLinear(nn.Module):
     """Linear map on a patch token (seg_len embed_dim), flattened as in FactorizedFFN, with a Kronecker-factored
-    weight W = W_time (x) W_feat: first mix the seg_len steps (same weights for every feature), then the embed_dim
-    features (same weights for every step). Weights seg_len^2 + embed_dim^2 instead of (seg_len*embed_dim)^2.
-    Used for the Q, K, V and output projections of the encoder attention (switch attn_proj=factorized); the heads
-    split the output vector as with the dense projections, so one factorization is shared by all heads.
+    weight W = sum_k W_time[k] (x) W_feat[k], k = 1..rank: each term first mixes the seg_len steps (same weights for
+    every feature), then the embed_dim features (same weights for every step). Weights rank*(seg_len^2 + embed_dim^2)
+    instead of (seg_len*embed_dim)^2; a larger rank moves it toward the dense map.
+    Used for the Q, K, V and output projections of the encoder attention (switch attn_proj=factorized, attn_rank);
+    the heads split the output vector as with the dense projections, so one factorization is shared by all heads.
     """
-    def __init__(self, seg_len, embed_dim):
+    def __init__(self, seg_len, embed_dim, rank=1):
         super(FactorizedLinear, self).__init__()
-        self.seg_len, self.embed_dim = seg_len, embed_dim
-        # std 1/sqrt(fan_in) per factor, so the product has variance 1/(seg_len*embed_dim), the fan-in of W
-        self.w_time = nn.Parameter(torch.randn(seg_len, seg_len) / seg_len ** 0.5)
-        self.w_feat = nn.Parameter(torch.randn(embed_dim, embed_dim) / embed_dim ** 0.5)
+        self.seg_len, self.embed_dim, self.rank = seg_len, embed_dim, rank
+        # std 1/sqrt(fan_in) per factor, divided by rank^(1/4) per factor, so the sum of rank terms has variance
+        # 1/(seg_len*embed_dim), the fan-in of W. Rank 1 keeps 2-D weights, so earlier rank-1 checkpoints still load.
+        shape = (lambda *d: d) if rank == 1 else (lambda *d: (rank,) + d)
+        scale = rank ** -0.25
+        self.w_time = nn.Parameter(torch.randn(*shape(seg_len, seg_len)) * scale / seg_len ** 0.5)
+        self.w_feat = nn.Parameter(torch.randn(*shape(embed_dim, embed_dim)) * scale / embed_dim ** 0.5)
         self.bias = nn.Parameter(torch.zeros(seg_len * embed_dim))
 
     def forward(self, x):
-        # x [..., seg_len*embed_dim] -> [..., seg_len, embed_dim]; y[s, d] = sum_{s', d'} Wt[s, s'] Wf[d, d'] x[s', d']
+        # x [..., seg_len*embed_dim] -> [..., seg_len, embed_dim]
+        # y[s, d] = sum_k sum_{s', d'} Wt[k, s, s'] Wf[k, d, d'] x[s', d']
         shape = x.shape
         x = x.reshape(*shape[:-1], self.seg_len, self.embed_dim)
-        y = torch.einsum('st,...tf,df->...sd', self.w_time, x, self.w_feat)
+        wt = self.w_time if self.rank > 1 else self.w_time.unsqueeze(0)
+        wf = self.w_feat if self.rank > 1 else self.w_feat.unsqueeze(0)
+        y = torch.einsum('kst,...tf,kdf->...sd', wt, x, wf)
         return y.reshape(shape) + self.bias
 
 
-def factorize_projections(attention_layer, seg_len, embed_dim):
+def factorize_projections(attention_layer, seg_len, embed_dim, rank=1):
     """Replace the dense Q, K, V and output projections of an attention layer by FactorizedLinear."""
     for name in ('query_projection', 'key_projection', 'value_projection', 'out_projection'):
-        setattr(attention_layer, name, FactorizedLinear(seg_len, embed_dim))
+        setattr(attention_layer, name, FactorizedLinear(seg_len, embed_dim, rank))
     return attention_layer
 
 

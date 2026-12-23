@@ -16,7 +16,7 @@ class SVPNet_Encoder(nn.Module):
         # attn_proj: dense Q/K/V/out projections over the whole flattened patch token, or factorized into a map
         # over the steps and one over the features (shared by all heads)
         if getattr(configs, 'attn_proj', 'dense') == 'factorized':
-            return factorize_projections(layer, seg_len, configs.embed_dim)
+            return factorize_projections(layer, seg_len, configs.embed_dim, getattr(configs, 'attn_rank', 1))
         return layer
 
     def __init__(self, configs, mode):
