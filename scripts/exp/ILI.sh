@@ -2,6 +2,7 @@
 # Pass ffn=factorized; common.sh defaults are dense and L1.
 data=ILI
 lr=${lr:-5e-4}
+loss=${loss:-L1}
 patch_size=${patch_size:-'24, 48, 96'}
 local_window=${local_window:-3}
 stride=${stride:-0}
