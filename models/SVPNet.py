@@ -58,6 +58,9 @@ class Model(nn.Module):
         self.use_linear_trend = bool(getattr(configs, 'linear_trend', 0))
         if self.use_linear_trend:
             self.linear_trend = nn.Linear(configs.seq_len, configs.pred_len)
+            # start at zero so the model starts as the one without it; a random start adds noise the encoder must cancel
+            nn.init.zeros_(self.linear_trend.weight)
+            nn.init.zeros_(self.linear_trend.bias)
 
     def forward(self, x_enc, x_dec,
                 enc_self_mask=None, dec_self_mask=None, dec_enc_mask=None
