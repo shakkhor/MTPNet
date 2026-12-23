@@ -49,6 +49,36 @@ class FactorizedFFN(nn.Module):
         return y.reshape(B, N, -1)
 
 
+class FactorizedLinear(nn.Module):
+    """Linear map on a patch token (seg_len embed_dim), flattened as in FactorizedFFN, with a Kronecker-factored
+    weight W = W_time (x) W_feat: first mix the seg_len steps (same weights for every feature), then the embed_dim
+    features (same weights for every step). Weights seg_len^2 + embed_dim^2 instead of (seg_len*embed_dim)^2.
+    Used for the Q, K, V and output projections of the encoder attention (switch attn_proj=factorized); the heads
+    split the output vector as with the dense projections, so one factorization is shared by all heads.
+    """
+    def __init__(self, seg_len, embed_dim):
+        super(FactorizedLinear, self).__init__()
+        self.seg_len, self.embed_dim = seg_len, embed_dim
+        # std 1/sqrt(fan_in) per factor, so the product has variance 1/(seg_len*embed_dim), the fan-in of W
+        self.w_time = nn.Parameter(torch.randn(seg_len, seg_len) / seg_len ** 0.5)
+        self.w_feat = nn.Parameter(torch.randn(embed_dim, embed_dim) / embed_dim ** 0.5)
+        self.bias = nn.Parameter(torch.zeros(seg_len * embed_dim))
+
+    def forward(self, x):
+        # x [..., seg_len*embed_dim] -> [..., seg_len, embed_dim]; y[s, d] = sum_{s', d'} Wt[s, s'] Wf[d, d'] x[s', d']
+        shape = x.shape
+        x = x.reshape(*shape[:-1], self.seg_len, self.embed_dim)
+        y = torch.einsum('st,...tf,df->...sd', self.w_time, x, self.w_feat)
+        return y.reshape(shape) + self.bias
+
+
+def factorize_projections(attention_layer, seg_len, embed_dim):
+    """Replace the dense Q, K, V and output projections of an attention layer by FactorizedLinear."""
+    for name in ('query_projection', 'key_projection', 'value_projection', 'out_projection'):
+        setattr(attention_layer, name, FactorizedLinear(seg_len, embed_dim))
+    return attention_layer
+
+
 class EncoderLayer(nn.Module):
     def __init__(self, attention, d_model, d_ff=None, dropout=0.1, activation="relu", ffn=None):
         """ffn: optional feed-forward module that replaces the dense one (conv1, dwconv, conv2)."""

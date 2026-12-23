@@ -79,6 +79,10 @@ def main():
                         help='encoder attention: dozer (local + strided pattern) or full')
     parser.add_argument('--linear_trend', type=int, default=0,
                         help='1 adds a linear map seq_len -> pred_len on the normalized input, summed with the encoder forecast before denorm')
+    parser.add_argument('--decomp', type=int, default=1,
+                        help='1: moving-average decomposition with seasonal and trend encoders (main model); 0: one encoder on the normalized input')
+    parser.add_argument('--attn_proj', type=str, default='dense', choices=['dense', 'factorized'],
+                        help='Q/K/V/out projections of the encoder attention: dense, or factorized into a map over the steps and one over the features')
     parser.add_argument('--des', type=str, default='', help='variant tag; added to the run name and checkpoint folder')
 
     parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
@@ -209,7 +213,9 @@ def get_settings(args: Namespace) -> str:
         args.local_window,
         args.stride,
         args.seed) + ('_ffn{}'.format(args.ffn) if getattr(args, 'ffn', 'dense') != 'dense' else '') \
+        + ('_attnfactorized' if getattr(args, 'attn_proj', 'dense') != 'dense' else '') \
         + ('_lintrend' if getattr(args, 'linear_trend', 0) else '') \
+        + ('_nodecomp' if not getattr(args, 'decomp', 1) else '') \
         + ('_{}'.format(args.des) if getattr(args, 'des', '') else '')
 
 

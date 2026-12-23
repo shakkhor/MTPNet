@@ -6,7 +6,7 @@ from einops import rearrange
 from models.SVPNet_EncDec import SVPNet_Encoder
 from models.Attentions.REVIN import RevIN
 
-from models.build_model_util import VariateMixer
+from models.build_model_util import series_decomp_multi, VariateMixer
 
 
 class Model(nn.Module):
@@ -29,11 +29,22 @@ class Model(nn.Module):
         self.revin_layer = RevIN(self.in_channel, affine=True, subtract_last=False)
         self.revin_layer_dec = RevIN(self.in_channel, affine=True, subtract_last=False)
 
-        #Encoder
-        self.encoder = SVPNet_Encoder(configs, mode='Seasonal')
-        self.output_layer = nn.Conv2d(in_channels=self.embed_dim * self.encoder.H_depth,
+        # decomp=1 (main model A): moving-average decomposition, a seasonal and a trend encoder.
+        # decomp=0 (variant B): one encoder on the normalized input.
+        # The attribute names are those each model was trained with, so their checkpoints load.
+        self.use_decomp = bool(getattr(configs, 'decomp', 1))
+        self.enc_name = 'encoder_seasonal' if self.use_decomp else 'encoder'
+        setattr(self, self.enc_name, SVPNet_Encoder(configs, mode='Seasonal'))
+        H_depth = getattr(self, self.enc_name).H_depth
+        self.output_layer = nn.Conv2d(in_channels=self.embed_dim * H_depth,
                                       out_channels=1,
                                       kernel_size=(1, 1))
+        if self.use_decomp:
+            self.decomp_multi = series_decomp_multi(configs.moving_avg)
+            self.encoder_trend = SVPNet_Encoder(configs, mode='Trend')
+            self.output_layer_trend = nn.Conv2d(in_channels=self.embed_dim * self.encoder_trend.H_depth,
+                                                out_channels=1,
+                                                kernel_size=(1, 1))
 
         # Cross-variate attention (iTransformer-style)
         # Tokens are one variate at one scale, length embed_dim*seq_len
@@ -47,7 +58,7 @@ class Model(nn.Module):
         self.use_variate_pos_embed = self.use_variate_mixer and bool(configs.variate_pos_embed)
         if self.use_variate_pos_embed:
             self.variate_pos_embed = nn.Parameter(
-                torch.zeros(1, self.encoder.H_depth * self.in_channel, self.embed_dim * configs.seq_len))
+                torch.zeros(1, H_depth * self.in_channel, self.embed_dim * configs.seq_len))
             nn.init.trunc_normal_(self.variate_pos_embed, std=0.02)
 
         # Projection: seq_len -> pred_len
@@ -66,8 +77,11 @@ class Model(nn.Module):
                 enc_self_mask=None, dec_self_mask=None, dec_enc_mask=None
                 ) -> torch.tensor:
         x_enc = self.revin_layer(x_enc, 'norm')
+        if self.use_decomp:
+            x_enc, trend_enc = self.decomp_multi(x_enc)
 
-        encoder_output = self.encoder(x_enc)
+        encoder = getattr(self, self.enc_name)
+        encoder_output = encoder(x_enc)
 
 
         # one token per variate per scale, scales stacked on the variate axis
@@ -75,9 +89,9 @@ class Model(nn.Module):
         # example 32 8 4 24 7 -> 32 7 8*4*24 scale 2
         # combine two scales as the input for transformer 32 14 8*8*12
         # concat drops the padding of patch sizes that don't divide seq_len, so every scale has length seq_len
-        segments = self.encoder.encoder_segments
+        segments = encoder.encoder_segments
         final_predict = rearrange(segments[0].concat(encoder_output[0]), 'b d seq_len ts_d -> b ts_d (d seq_len)')
-        for i in range(1, self.encoder.H_depth):
+        for i in range(1, encoder.H_depth):
             final_predict = torch.cat((final_predict, rearrange(segments[i].concat(encoder_output[i]), 'b d seq_len ts_d -> b ts_d (d seq_len)')), dim=1)
         # add learnable positional encoding so each token knows its variate and scale
         if self.use_variate_pos_embed:
@@ -89,6 +103,13 @@ class Model(nn.Module):
         final_predict = rearrange(final_predict, 'b (s ts_d) (d seq_len) -> b (s d) seq_len ts_d',
                                   ts_d=self.in_channel, d=self.embed_dim)
         final_predict = self.output_layer(final_predict)
+
+        if self.use_decomp:
+            trend_out = self.encoder_trend(trend_enc)
+            trend_predict = self.encoder_trend.encoder_segments[0].concat(trend_out[0])
+            for i in range(1, self.encoder_trend.H_depth):
+                trend_predict = torch.cat((trend_predict, self.encoder_trend.encoder_segments[i].concat(trend_out[i])), dim=1)
+            final_predict = final_predict + self.output_layer_trend(trend_predict)
 
         final_predict = rearrange(final_predict, 'b 1 seq_len ts_d -> b ts_d seq_len')
         final_predict = self.final_proj(final_predict)

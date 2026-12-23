@@ -4,13 +4,21 @@ from torch import nn
 from einops import rearrange
 
 from models.Attentions.SelfAttention_Family import AttentionLayer, FullAttention
-from models.Attentions.Transformer_EncDec import Encoder, EncoderLayer, FactorizedFFN
+from models.Attentions.Transformer_EncDec import Encoder, EncoderLayer, FactorizedFFN, factorize_projections
 from models.Attentions.dozer_attention import DozerAttentionLayer, DozerAttention
 
 from models.build_model_util import DI_embedding, TS_Segment
 
 
 class SVPNet_Encoder(nn.Module):
+    @staticmethod
+    def _projections(configs, seg_len, layer):
+        # attn_proj: dense Q/K/V/out projections over the whole flattened patch token, or factorized into a map
+        # over the steps and one over the features (shared by all heads)
+        if getattr(configs, 'attn_proj', 'dense') == 'factorized':
+            return factorize_projections(layer, seg_len, configs.embed_dim)
+        return layer
+
     def __init__(self, configs, mode):
         super().__init__()
         self.patch_size = configs.patch_size if mode == 'Seasonal' else configs.trend_patch_size
@@ -35,6 +43,7 @@ class SVPNet_Encoder(nn.Module):
             self.encoder_blocks.append(
                 Encoder(
                     [EncoderLayer(
+                        self._projections(configs, H_patch_size,
                         # ablation switch: attn_type 'full' replaces the Dozer pattern with full attention
                         AttentionLayer(
                             FullAttention(False, attention_dropout=configs.dropout,
@@ -49,7 +58,7 @@ class SVPNet_Encoder(nn.Module):
                                                            attention_dropout=configs.dropout,
                                                            output_attention=configs.output_attention),
                             d_model_lvl,
-                            configs.n_heads),
+                            configs.n_heads)),
                         d_model=d_model_lvl,
                         d_ff=dff_lvl,
                         dropout=configs.dropout,
