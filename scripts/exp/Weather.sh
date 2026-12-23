@@ -1,4 +1,4 @@
-# Weather trial runs. Defaults: current main settings (scripts/Weather.sh) with MSE loss.
+# Weather trial runs. Defaults: current main settings (scripts/Weather.sh) with L1 loss.
 # scripts_new variant: lr=1e-3 bash scripts/exp/Weather.sh
 data=Weather
 lr=${lr:-1e-4}

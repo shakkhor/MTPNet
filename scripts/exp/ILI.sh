@@ -1,5 +1,5 @@
 # ILI runs. Defaults: paper setting (factorized FFN, L1 loss, lr 5e-4, embed_dim 16).
-# Pass ffn=factorized loss=L1; common.sh defaults are dense and MSE.
+# Pass ffn=factorized; common.sh defaults are dense and L1.
 data=ILI
 lr=${lr:-5e-4}
 patch_size=${patch_size:-'24, 48, 96'}

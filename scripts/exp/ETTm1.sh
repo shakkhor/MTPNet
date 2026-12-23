@@ -1,4 +1,4 @@
-# ETTm1 trial runs. Defaults: current main settings (scripts/ETTm1.sh) with MSE loss.
+# ETTm1 trial runs. Defaults: current main settings (scripts/ETTm1.sh) with L1 loss.
 # Override any setting from the command line, e.g.  gpu=1 lr=8e-5 bash scripts/exp/ETTm1.sh
 data=ETTm1
 lr=${lr:-8e-5}

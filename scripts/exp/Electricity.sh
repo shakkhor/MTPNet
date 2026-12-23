@@ -1,4 +1,4 @@
-# Electricity trial runs. Defaults: current main settings (scripts/electricity.sh) with MSE loss.
+# Electricity trial runs. Defaults: current main settings (scripts/electricity.sh) with L1 loss.
 # Horizon 720 uses batch 16 for memory, as in the main script.
 data=electricity
 lr=${lr:-1e-4}

@@ -1,4 +1,4 @@
-# Traffic trial runs. Defaults: current main settings (scripts/Traffic.sh) with MSE loss.
+# Traffic trial runs. Defaults: current main settings (scripts/Traffic.sh) with L1 loss.
 # scripts_new variant: batch_size=16 bash scripts/exp/Traffic.sh
 data=Traffic
 lr=${lr:-5e-4}
