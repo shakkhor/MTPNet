@@ -145,7 +145,8 @@ def main():
                 args = paper_args(data, H)
                 base = run.get_settings(args)
                 dirs = {t: os.path.join(opts.results, base + suf) for t, suf, _ in VARIANTS}
-                found = [t for t in dirs if os.path.isdir(dirs[t])]
+                found = [t for t in dirs if all(os.path.isfile(os.path.join(dirs[t], f))
+                                                for f in ('pred.npy', 'true.npy'))]
                 if 'A' not in found or len(found) < 2:
                     print(f'skip {data} H={H}: found {found or "no runs"}')
                     continue
@@ -153,9 +154,9 @@ def main():
                 if not opts.no_check:
                     try:
                         check_against_wandb(args, dirs['A'])
-                    except SystemExit as e:  # keep the page, but say A may not be the main-table run
-                        print(f'WARNING {data} H={H}: {e}')
-                        notes.append('A NOT VERIFIED against the main-table run in W&B.')
+                    except SystemExit as e:  # A is another run: comparing with it would mislead, so no page
+                        print(f'skip {data} H={H}: A is not the main-table run ({e})')
+                        continue
                 true = np.load(os.path.join(dirs['A'], 'true.npy'))
                 preds = {}
                 for t in found:
