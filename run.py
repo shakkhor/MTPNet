@@ -77,6 +77,8 @@ def main():
     parser.add_argument('--use_variate_mixer', type=int, default=1, help='1 runs the Variate Mixer, 0 skips it')
     parser.add_argument('--attn_type', type=str, default='dozer', choices=['dozer', 'full'],
                         help='encoder attention: dozer (local + strided pattern) or full')
+    parser.add_argument('--linear_trend', type=int, default=0,
+                        help='1 adds a linear map seq_len -> pred_len on the normalized input, summed with the encoder forecast before denorm')
     parser.add_argument('--des', type=str, default='', help='variant tag; added to the run name and checkpoint folder')
 
     parser.add_argument('--run_type', type=str, default='exp', choices=['main', 'ablation', 'exp'],
@@ -207,6 +209,7 @@ def get_settings(args: Namespace) -> str:
         args.local_window,
         args.stride,
         args.seed) + ('_ffn{}'.format(args.ffn) if getattr(args, 'ffn', 'dense') != 'dense' else '') \
+        + ('_lintrend' if getattr(args, 'linear_trend', 0) else '') \
         + ('_{}'.format(args.des) if getattr(args, 'des', '') else '')
 
 

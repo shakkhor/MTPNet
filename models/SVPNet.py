@@ -53,6 +53,12 @@ class Model(nn.Module):
         # Projection: seq_len -> pred_len
         self.final_proj = nn.Linear(configs.seq_len, configs.pred_len)
 
+        # Linear trend: one map seq_len -> pred_len on the normalized input, shared across variates,
+        # added to the encoder forecast before denorm (switch: linear_trend=1)
+        self.use_linear_trend = bool(getattr(configs, 'linear_trend', 0))
+        if self.use_linear_trend:
+            self.linear_trend = nn.Linear(configs.seq_len, configs.pred_len)
+
     def forward(self, x_enc, x_dec,
                 enc_self_mask=None, dec_self_mask=None, dec_enc_mask=None
                 ) -> torch.tensor:
@@ -83,6 +89,8 @@ class Model(nn.Module):
 
         final_predict = rearrange(final_predict, 'b 1 seq_len ts_d -> b ts_d seq_len')
         final_predict = self.final_proj(final_predict)
+        if self.use_linear_trend:
+            final_predict = final_predict + self.linear_trend(rearrange(x_enc, 'b seq_len ts_d -> b ts_d seq_len'))
         final_predict = rearrange(final_predict, 'b ts_d pred_len -> b pred_len ts_d')
 
         final_predict = self.revin_layer(final_predict, 'denorm')
