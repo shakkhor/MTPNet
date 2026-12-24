@@ -13,7 +13,6 @@
 # - free memory = the lowest of 3 readings, 1 minute apart (a job that is still loading data looks small);
 # - after a launch, wait 15 minutes so that job reaches its peak memory before the next check;
 # - a job whose log shows a CUDA out-of-memory error is queued again, up to 3 tries.
-# PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True reduces fragmentation; it does not change results.
 
 jobs_file=${1:?usage: bash scripts/exp/queue.sh <jobs file>}
 gpus=(${GPUS:-0 1})          # GPUs to use, e.g. GPUS="1" to keep GPU 0 free
@@ -50,9 +49,9 @@ for line in "${lines[@]}"; do
       [ -z "$gpu" ] && sleep "$poll"
     done
     echo "$(date) start $name (try $attempt) on GPU $gpu: $cmd" >> "$qlog"
-    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True nohup bash -c "gpu=$gpu $cmd" > "$name.log" 2>&1 &
+    nohup bash -c "gpu=$gpu $cmd" > "$name.log" 2>&1 &
     sleep "$settle"
-    grep -q "OutOfMemoryError" "$name.log" || break
+    grep -q "OutOfMemoryError" "$name.log" || { grep -q "Error" "$name.log" && echo "$(date) $name FAILED (not memory): $(grep Error "$name.log" | tail -1)" >> "$qlog"; break; }
     if [ "$attempt" -lt 3 ]; then echo "$(date) $name ran out of memory, queued again" >> "$qlog"
     else echo "$(date) $name ran out of memory 3 times, skipped" >> "$qlog"; fi
   done
