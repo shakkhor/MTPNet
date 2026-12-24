@@ -1,0 +1,11 @@
+# free MB needed | log name | settings and script (gpu= is added by queue.sh)
+# Electricity: 3-layer mixer at H=336 (the last missing horizon); factorized attention alone at H=96
+# (reference for the running factorized + 3-layer mixer run). Traffic: 3-layer mixer at H=96.
+14000|elec_vl3_336|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=336 bash scripts/exp/Electricity.sh
+14000|elec96_fattn|attn_proj=factorized ffn=factorized pred_lens=96 bash scripts/exp/Electricity.sh
+18000|traffic96_vl3|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=96 bash scripts/exp/Traffic.sh
+# Weather (21 variables): 3-layer mixer at all four horizons; tests the variable-count rule between ETT (7) and Electricity (321).
+6000|weather_vl3_96|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=96 bash scripts/exp/Weather.sh
+6000|weather_vl3_192|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=192 bash scripts/exp/Weather.sh
+6000|weather_vl3_336|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=336 bash scripts/exp/Weather.sh
+6000|weather_vl3_720|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=720 bash scripts/exp/Weather.sh
