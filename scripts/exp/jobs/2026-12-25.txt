@@ -1,0 +1,7 @@
+# free MB needed | log name | settings and script (gpu= is added by queue.sh)
+# Electricity: deeper variate mixer, screened at H=96 first (3 layers gave 0.147, main model 0.162).
+14000|elec96_vl4|variate_layers=4 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=96 bash scripts/exp/Electricity.sh
+16000|elec96_vl6|variate_layers=6 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=96 bash scripts/exp/Electricity.sh
+# Exchange (8 variables): 3-layer mixer, and factorized attention + 3-layer mixer, all four horizons.
+4000|exch_vl3|variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized bash scripts/exp/Exchange.sh
+4000|exch_fattn_vl3|attn_proj=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized bash scripts/exp/Exchange.sh
