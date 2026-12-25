@@ -8,14 +8,14 @@ from einops import rearrange
 # attention runs across variates. Residual with a zero-initialized output
 # projection, so the block starts as an identity map.
 class VariateMixer(nn.Module):
-    def __init__(self, seq_len, d_model, n_heads, d_ff, n_layers, dropout):
+    def __init__(self, seq_len, d_model, n_heads, d_ff, n_layers, dropout, topk=0):
         super(VariateMixer, self).__init__()
         self.embed = nn.Linear(seq_len, d_model)
-        self.encoder = nn.TransformerEncoder(
-            nn.TransformerEncoderLayer(d_model, n_heads, d_ff, dropout,
-                                       activation='gelu', batch_first=True),
-            n_layers,
-            enable_nested_tensor=False)
+        # topk=0: the standard PyTorch layer (main model); topk>0: same weights, each token attends to its k best
+        layer = (TopKEncoderLayer(d_model, n_heads, d_ff, dropout, activation='gelu', batch_first=True, topk=topk)
+                 if topk > 0 else
+                 nn.TransformerEncoderLayer(d_model, n_heads, d_ff, dropout, activation='gelu', batch_first=True))
+        self.encoder = nn.TransformerEncoder(layer, n_layers, enable_nested_tensor=False)
         self.proj = nn.Linear(d_model, seq_len)
         nn.init.zeros_(self.proj.weight)
         nn.init.zeros_(self.proj.bias)
@@ -23,6 +23,33 @@ class VariateMixer(nn.Module):
     def forward(self, x):
         # The shape of x:[batch_size, ts_d, seq_len]
         return x + self.proj(self.encoder(self.embed(x)))
+
+
+# Post-norm encoder layer whose self-attention keeps, for each query token, only its k highest scores
+# (the rest get zero weight after the softmax). Parameters are those of nn.TransformerEncoderLayer, so with
+# k >= number of tokens the output equals the standard layer's.
+class TopKEncoderLayer(nn.TransformerEncoderLayer):
+    def __init__(self, *args, topk, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.topk = topk
+
+    def forward(self, src, *args, **kwargs):  # masks are never used by the variate mixer
+        x = self.norm1(src + self._topk_sa_block(src))
+        return self.norm2(x + self._ff_block(x))
+
+    def _topk_sa_block(self, x):
+        attn = self.self_attn
+        b, n, d = x.shape
+        h = attn.num_heads
+        q, k, v = nn.functional.linear(x, attn.in_proj_weight, attn.in_proj_bias).chunk(3, dim=-1)
+        q, k, v = (rearrange(t, 'b n (h e) -> b h n e', h=h) for t in (q, k, v))
+        scores = q @ k.transpose(-2, -1) / (d // h) ** 0.5
+        if self.topk < n:
+            kth = scores.topk(self.topk, dim=-1).values[..., -1:]
+            scores = scores.masked_fill(scores < kth, float('-inf'))
+        weights = nn.functional.dropout(scores.softmax(dim=-1), attn.dropout, self.training)
+        out = attn.out_proj(rearrange(weights @ v, 'b h n e -> b n (h e)'))
+        return self.dropout1(out)
 
 
 # Dimension invariant embedding

@@ -1,0 +1,7 @@
+# free MB needed | log name | settings and script (gpu= is added by queue.sh)
+# Top-k attention in the variate mixer: each token (variable x scale) keeps only its k highest scores.
+# Electricity H=96 on the 3-layer mixer (642 tokens; full attention gave 0.147).
+14000|elec96_vl3_topk16|variate_topk=16 variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=96 bash scripts/exp/Electricity.sh
+14000|elec96_vl3_topk64|variate_topk=64 variate_layers=3 variate_d_model=256 variate_d_ff=512 ffn=factorized pred_lens=96 bash scripts/exp/Electricity.sh
+# ETTh1 main model (21 tokens), all horizons; prediction: no change from 0.448.
+4000|etth1_topk5|variate_topk=5 bash scripts/exp/ETTh1.sh

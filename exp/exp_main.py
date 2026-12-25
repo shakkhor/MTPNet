@@ -220,7 +220,7 @@ class Exp_Main(Exp_Basic):
             '| n_heads | {} |'.format(args.n_heads),
             '| encoder_depth | {} |'.format(args.encoder_depth),
             '| decoder_depth | {} |'.format(args.decoder_depth),
-            '| variate_attn | L={} d={} ff={} |'.format(args.variate_layers, args.variate_d_model, args.variate_d_ff),
+            '| variate_attn | L={} d={} ff={} topk={} |'.format(args.variate_layers, args.variate_d_model, args.variate_d_ff, getattr(args, 'variate_topk', 0)),
             '| seed | {} |'.format(args.seed),
             '',
             '| Metric | Value |',

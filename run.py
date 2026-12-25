@@ -70,6 +70,8 @@ def main():
     parser.add_argument('--variate_d_model', type=int, default=128, help='token dimension of variate attention')
     parser.add_argument('--variate_d_ff', type=int, default=256, help='dimension of MLP in variate attention')
     parser.add_argument('--variate_layers', type=int, default=1, help='number of variate attention layers')
+    parser.add_argument('--variate_topk', type=int, default=0,
+                        help='variate mixer (after the encoders): each token attends only to its k highest-scoring tokens; 0 = all')
     parser.add_argument('--variate_pos_embed', type=int, default=1,
                         help='1 adds a learnable positional encoding to the variate attention tokens, 0 turns it off')
 
@@ -224,6 +226,7 @@ def get_settings(args: Namespace) -> str:
         + ('_nodecomp' if not getattr(args, 'decomp', 1) else '') \
         + ('_mix{}'.format(args.mixer_pos) if getattr(args, 'mixer_pos', 'after') != 'after' else '') \
         + ('_vl{}'.format(args.variate_layers) if getattr(args, 'variate_layers', 1) != 1 else '') \
+        + ('_vtopk{}'.format(args.variate_topk) if getattr(args, 'variate_topk', 0) else '') \
         + ('_vd{}'.format(args.variate_d_model) if getattr(args, 'variate_d_model', 128) != 128 else '') \
         + ('_vff{}'.format(args.variate_d_ff) if getattr(args, 'variate_d_ff', 256) != 256 else '') \
         + ('_{}'.format(args.des) if getattr(args, 'des', '') else '')

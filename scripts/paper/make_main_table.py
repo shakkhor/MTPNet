@@ -65,7 +65,7 @@ def our_results(seq_len, ffn):
             continue
         # variants without a des tag (switches added after the main runs) are not the main model
         if c.get('attn_proj', 'dense') != 'dense' or not c.get('decomp', 1) or c.get('linear_trend', 0) \
-                or c.get('mixer_pos', 'after') != 'after' or c.get('variate_layers', 1) != 1 \
+                or c.get('mixer_pos', 'after') != 'after' or c.get('variate_layers', 1) != 1 or c.get('variate_topk', 0) \
                 or c.get('variate_d_model', 128) != 128 or c.get('variate_d_ff', 256) != 256 \
                 or c.get('encoder_depth', 2) != 2:
             continue

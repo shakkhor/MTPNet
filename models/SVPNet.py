@@ -62,7 +62,7 @@ class Model(nn.Module):
         if self.use_variate_mixer:
             self.variate_mixer = VariateMixer(self.embed_dim * configs.seq_len, configs.variate_d_model,
                                               configs.n_heads, configs.variate_d_ff, configs.variate_layers,
-                                              configs.dropout)
+                                              configs.dropout, getattr(configs, 'variate_topk', 0))
         # Learnable positional encoding, one vector per token (variate x scale): (1, s*ts_d, d*seq_len)
         self.use_variate_pos_embed = self.use_variate_mixer and bool(configs.variate_pos_embed)
         if self.use_variate_pos_embed:
