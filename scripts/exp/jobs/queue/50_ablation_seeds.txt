@@ -1,0 +1,85 @@
+# free MB needed | unique name | settings and script (queued.sh adds gpu=)
+# Seed study, ablations on ETTh1 (7 variables) and Weather (21): seeds 2024 and 2025 for dense FFN, no
+# decomposition, a single patch size (ETTh1 24, Weather 12) and full attention, each against the main model
+# (factorized FFN); plus L1 loss on ETTh1. Seed-2023 gaps first: ETTh1 dense FFN, Weather no decomposition.
+# Every variant without its own run-name tag has a des, so it never shares a folder with the main model.
+3000|s2023_ETTh1_dense_ffn_96|ffn=dense seeds=2023 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2023_ETTh1_dense_ffn_192|ffn=dense seeds=2023 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2023_ETTh1_dense_ffn_336|ffn=dense seeds=2023 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2023_ETTh1_dense_ffn_720|ffn=dense seeds=2023 pred_lens=720 bash scripts/exp/ETTh1.sh
+5000|s2023_Weather_nodecomp_96|ffn=factorized decomp=0 des=nodecomp seeds=2023 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2023_Weather_nodecomp_192|ffn=factorized decomp=0 des=nodecomp seeds=2023 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2023_Weather_nodecomp_336|ffn=factorized decomp=0 des=nodecomp seeds=2023 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2023_Weather_nodecomp_720|ffn=factorized decomp=0 des=nodecomp seeds=2023 pred_lens=720 bash scripts/exp/Weather.sh
+3000|s2024_ETTh1_dense_ffn_96|ffn=dense seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_dense_ffn_192|ffn=dense seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_dense_ffn_336|ffn=dense seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_dense_ffn_720|ffn=dense seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nodecomp_96|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nodecomp_192|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nodecomp_336|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nodecomp_720|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_single_patch_96|ffn=factorized patch_size=24 des=p24 seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_single_patch_192|ffn=factorized patch_size=24 des=p24 seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_single_patch_336|ffn=factorized patch_size=24 des=p24 seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_single_patch_720|ffn=factorized patch_size=24 des=p24 seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_full_attn_96|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_full_attn_192|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_full_attn_336|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_full_attn_720|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+5000|s2024_Weather_dense_ffn_96|ffn=dense seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2024_Weather_dense_ffn_192|ffn=dense seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2024_Weather_dense_ffn_336|ffn=dense seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2024_Weather_dense_ffn_720|ffn=dense seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nodecomp_96|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nodecomp_192|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nodecomp_336|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nodecomp_720|ffn=factorized decomp=0 des=nodecomp seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2024_Weather_single_patch_96|ffn=factorized patch_size=12 des=p12 seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2024_Weather_single_patch_192|ffn=factorized patch_size=12 des=p12 seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2024_Weather_single_patch_336|ffn=factorized patch_size=12 des=p12 seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2024_Weather_single_patch_720|ffn=factorized patch_size=12 des=p12 seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2024_Weather_full_attn_96|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2024_Weather_full_attn_192|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2024_Weather_full_attn_336|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2024_Weather_full_attn_720|ffn=factorized attn_type=full des=full seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+3000|s2024_ETTh1_l1_96|ffn=factorized loss=L1 des=l1 seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_l1_192|ffn=factorized loss=L1 des=l1 seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_l1_336|ffn=factorized loss=L1 des=l1 seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_l1_720|ffn=factorized loss=L1 des=l1 seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_dense_ffn_96|ffn=dense seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_dense_ffn_192|ffn=dense seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_dense_ffn_336|ffn=dense seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_dense_ffn_720|ffn=dense seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nodecomp_96|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nodecomp_192|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nodecomp_336|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nodecomp_720|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_single_patch_96|ffn=factorized patch_size=24 des=p24 seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_single_patch_192|ffn=factorized patch_size=24 des=p24 seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_single_patch_336|ffn=factorized patch_size=24 des=p24 seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_single_patch_720|ffn=factorized patch_size=24 des=p24 seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_full_attn_96|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_full_attn_192|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_full_attn_336|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_full_attn_720|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+5000|s2025_Weather_dense_ffn_96|ffn=dense seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2025_Weather_dense_ffn_192|ffn=dense seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2025_Weather_dense_ffn_336|ffn=dense seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2025_Weather_dense_ffn_720|ffn=dense seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nodecomp_96|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nodecomp_192|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nodecomp_336|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nodecomp_720|ffn=factorized decomp=0 des=nodecomp seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2025_Weather_single_patch_96|ffn=factorized patch_size=12 des=p12 seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2025_Weather_single_patch_192|ffn=factorized patch_size=12 des=p12 seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2025_Weather_single_patch_336|ffn=factorized patch_size=12 des=p12 seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2025_Weather_single_patch_720|ffn=factorized patch_size=12 des=p12 seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2025_Weather_full_attn_96|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2025_Weather_full_attn_192|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2025_Weather_full_attn_336|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2025_Weather_full_attn_720|ffn=factorized attn_type=full des=full seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh
+3000|s2025_ETTh1_l1_96|ffn=factorized loss=L1 des=l1 seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_l1_192|ffn=factorized loss=L1 des=l1 seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_l1_336|ffn=factorized loss=L1 des=l1 seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_l1_720|ffn=factorized loss=L1 des=l1 seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
