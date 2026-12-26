@@ -98,7 +98,9 @@ reap() {
     lg="$LOG_DIR/$name.log"
     code=$(cat "$STATE_DIR/$name.exit" 2>/dev/null)
     tries=$(cat "$STATE_DIR/$name.tries" 2>/dev/null || echo 0)
-    if [ "$code" = 0 ] && grep -q "mse:" "$lg" 2>/dev/null; then   # run.py prints mse:..., mae:... at the end
+    # one job = one run; run.py prints mse:..., mae:... only after the test, so that line means done whatever the
+    # exit code (a script edited on disk while it runs can make bash exit with an error after the run finished)
+    if [ -n "$code" ] && grep -q "mse:" "$lg" 2>/dev/null; then
       echo done > "$STATE_DIR/$name.status"; log "done $name"
     elif [ -z "$code" ] || grep -qE "OutOfMemoryError|CUDA out of memory|wandb.*(timed out|Timed out|HTTP 5)" "$lg" 2>/dev/null; then
       if [ "$tries" -ge "$MAX_TRIES" ]; then
