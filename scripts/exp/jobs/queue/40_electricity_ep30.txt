@@ -1,0 +1,5 @@
+# free MB needed | unique name | settings and script (queued.sh adds gpu=)
+# Electricity H=96, 6-layer mixer, 30 epochs instead of 20: the 3/4/6-layer runs all had their best validation
+# loss at epoch 19 of 20 (still improving when the cosine schedule reached zero). des=ep30 keeps it apart from
+# the 20-epoch run (same run name otherwise) and out of the main table. Compare with 0.143 / 0.235.
+16000|s2023_Electricity_vl6_ep30_96|ffn=factorized variate_layers=6 variate_d_model=256 variate_d_ff=512 train_epochs=30 des=ep30 seeds=2023 pred_lens=96 bash scripts/exp/Electricity.sh
