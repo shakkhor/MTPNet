@@ -1,0 +1,26 @@
+# free MB needed | unique name | settings and script (queued.sh adds gpu=)
+# Seed study, Electricity (321 variables): seeds 2024 and 2025 (2023 done for all three variants).
+12000|s2024_Electricity_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/Electricity.sh
+12000|s2024_Electricity_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/Electricity.sh
+12000|s2024_Electricity_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/Electricity.sh
+12000|s2024_Electricity_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/Electricity.sh
+11000|s2024_Electricity_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=96 bash scripts/exp/Electricity.sh
+11000|s2024_Electricity_nomix_192|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=192 bash scripts/exp/Electricity.sh
+11000|s2024_Electricity_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=336 bash scripts/exp/Electricity.sh
+11000|s2024_Electricity_nomix_720|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=720 bash scripts/exp/Electricity.sh
+14000|s2024_Electricity_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=96 bash scripts/exp/Electricity.sh
+14000|s2024_Electricity_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=192 bash scripts/exp/Electricity.sh
+14000|s2024_Electricity_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=336 bash scripts/exp/Electricity.sh
+14000|s2024_Electricity_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=720 bash scripts/exp/Electricity.sh
+12000|s2025_Electricity_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/Electricity.sh
+12000|s2025_Electricity_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/Electricity.sh
+12000|s2025_Electricity_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/Electricity.sh
+12000|s2025_Electricity_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/Electricity.sh
+11000|s2025_Electricity_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=96 bash scripts/exp/Electricity.sh
+11000|s2025_Electricity_nomix_192|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=192 bash scripts/exp/Electricity.sh
+11000|s2025_Electricity_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=336 bash scripts/exp/Electricity.sh
+11000|s2025_Electricity_nomix_720|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=720 bash scripts/exp/Electricity.sh
+14000|s2025_Electricity_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=96 bash scripts/exp/Electricity.sh
+14000|s2025_Electricity_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=192 bash scripts/exp/Electricity.sh
+14000|s2025_Electricity_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=336 bash scripts/exp/Electricity.sh
+14000|s2025_Electricity_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=720 bash scripts/exp/Electricity.sh

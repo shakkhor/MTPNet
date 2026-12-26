@@ -191,12 +191,19 @@ def start_wandb(args: Namespace, setting: str):
     if wandb is None:
         print('wandb not installed, run is not logged to wandb')
         return None
+    kwargs = dict(project=os.environ.get('WANDB_PROJECT', 'SVPNet'), entity=os.environ.get('WANDB_ENTITY'),
+                  name=setting, config=vars(args), group=args.run_type, tags=[args.run_type])
     try:
-        return wandb.init(project=os.environ.get('WANDB_PROJECT', 'SVPNet'), entity=os.environ.get('WANDB_ENTITY'),
-                          name=setting, config=vars(args), group=args.run_type,
-                          tags=[args.run_type])
+        return wandb.init(**kwargs)
     except Exception as e:
-        print('wandb not started ({}), run is not logged to wandb'.format(e))
+        print('wandb not started ({})'.format(e))
+    # server unreachable: log offline, upload later with `wandb sync wandb/offline-run-*`
+    try:
+        run = wandb.init(mode='offline', **kwargs)
+        print('wandb logging offline; upload later with: wandb sync {}'.format(os.path.dirname(run.dir)))
+        return run
+    except Exception as e:
+        print('wandb offline not started either ({}), run is not logged to wandb'.format(e))
         return None
 
 

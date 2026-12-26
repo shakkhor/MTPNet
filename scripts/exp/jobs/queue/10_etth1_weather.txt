@@ -1,0 +1,58 @@
+# free MB needed | unique name | settings and script (queued.sh adds gpu=)
+# Seed study, cheap datasets: ETTh1 (7 variables) and Weather (21). Main model / no mixer / 3-layer mixer.
+# First the seed-2023 gaps: ETTh1 3-layer mixer, and Weather 3-layer mixer H=96/192/336 (finished on 2026-12-24 but not in W&B).
+4000|s2023_ETTh1_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=96 bash scripts/exp/ETTh1.sh
+4000|s2023_ETTh1_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=192 bash scripts/exp/ETTh1.sh
+4000|s2023_ETTh1_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=336 bash scripts/exp/ETTh1.sh
+4000|s2023_ETTh1_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=720 bash scripts/exp/ETTh1.sh
+6000|s2023_Weather_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=96 bash scripts/exp/Weather.sh
+6000|s2023_Weather_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=192 bash scripts/exp/Weather.sh
+6000|s2023_Weather_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=336 bash scripts/exp/Weather.sh
+3000|s2024_ETTh1_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nomix_192|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2024_ETTh1_nomix_720|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+4000|s2024_ETTh1_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=96 bash scripts/exp/ETTh1.sh
+4000|s2024_ETTh1_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=192 bash scripts/exp/ETTh1.sh
+4000|s2024_ETTh1_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=336 bash scripts/exp/ETTh1.sh
+4000|s2024_ETTh1_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=720 bash scripts/exp/ETTh1.sh
+5000|s2024_Weather_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2024_Weather_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2024_Weather_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2024_Weather_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nomix_192|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2024_Weather_nomix_720|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+6000|s2024_Weather_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=96 bash scripts/exp/Weather.sh
+6000|s2024_Weather_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=192 bash scripts/exp/Weather.sh
+6000|s2024_Weather_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=336 bash scripts/exp/Weather.sh
+6000|s2024_Weather_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=720 bash scripts/exp/Weather.sh
+3000|s2025_ETTh1_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nomix_192|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+3000|s2025_ETTh1_nomix_720|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+4000|s2025_ETTh1_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=96 bash scripts/exp/ETTh1.sh
+4000|s2025_ETTh1_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=192 bash scripts/exp/ETTh1.sh
+4000|s2025_ETTh1_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=336 bash scripts/exp/ETTh1.sh
+4000|s2025_ETTh1_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=720 bash scripts/exp/ETTh1.sh
+5000|s2025_Weather_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2025_Weather_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2025_Weather_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2025_Weather_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nomix_192|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+5000|s2025_Weather_nomix_720|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh
+6000|s2025_Weather_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=96 bash scripts/exp/Weather.sh
+6000|s2025_Weather_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=192 bash scripts/exp/Weather.sh
+6000|s2025_Weather_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=336 bash scripts/exp/Weather.sh
+6000|s2025_Weather_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=720 bash scripts/exp/Weather.sh

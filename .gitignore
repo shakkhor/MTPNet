@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 checkpoints/
 data/datasets/
+
+# job queue state and job logs (scripts/exp/queued.sh)
+queue_state/
+logs/

@@ -1,0 +1,18 @@
+# free MB needed | unique name | settings and script (queued.sh adds gpu=)
+# Seed study, Traffic (862 variables), H=96 and H=336 only (about 10 h a run).
+# Seed-2023 gaps: no mixer at both horizons, 3-layer mixer at H=336 (main model and 3-layer H=96 are done).
+15000|s2023_Traffic_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2023 pred_lens=96 bash scripts/exp/Traffic.sh
+15000|s2023_Traffic_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2023 pred_lens=336 bash scripts/exp/Traffic.sh
+18000|s2023_Traffic_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=336 bash scripts/exp/Traffic.sh
+16000|s2024_Traffic_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/Traffic.sh
+16000|s2024_Traffic_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/Traffic.sh
+15000|s2024_Traffic_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=96 bash scripts/exp/Traffic.sh
+15000|s2024_Traffic_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2024 pred_lens=336 bash scripts/exp/Traffic.sh
+18000|s2024_Traffic_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=96 bash scripts/exp/Traffic.sh
+18000|s2024_Traffic_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=336 bash scripts/exp/Traffic.sh
+16000|s2025_Traffic_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/Traffic.sh
+16000|s2025_Traffic_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/Traffic.sh
+15000|s2025_Traffic_nomix_96|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=96 bash scripts/exp/Traffic.sh
+15000|s2025_Traffic_nomix_336|ffn=factorized use_variate_mixer=0 des=noVM seeds=2025 pred_lens=336 bash scripts/exp/Traffic.sh
+18000|s2025_Traffic_vl3_96|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=96 bash scripts/exp/Traffic.sh
+18000|s2025_Traffic_vl3_336|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=336 bash scripts/exp/Traffic.sh
