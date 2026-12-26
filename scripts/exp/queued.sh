@@ -140,19 +140,30 @@ launch() {  # $1 name, $2 gpu, $3 cmd
 while true; do
   reap
   # free memory and open slots per GPU, measured once per pass
+  # entries gpu:free MB:open slots; every launch in this pass is charged its declared need, so several jobs can
+  # start at once without overfilling a GPU before they reach their peak memory
   free_list=""
   for g in $GPUS; do
-    if [ "$(running_on "$g")" -lt "$MAX_PER_GPU" ]; then free_list="$free_list $g:$(min_free "$g")"; fi
+    slots=$((MAX_PER_GPU - $(running_on "$g")))
+    if [ "$slots" -gt 0 ]; then free_list="$free_list $g:$(min_free "$g"):$slots"; fi
   done
   started=0
   while IFS='|' read -r need name cmd; do
     [ "$(status_of "$name")" = waiting ] || continue
     best=""; best_free=0
-    for gf in $free_list; do
-      g=${gf%%:*}; f=${gf#*:}
-      if [ "$f" -gt "$need" ] && [ "$f" -gt "$best_free" ]; then best=$g; best_free=$f; fi
+    for gfs in $free_list; do
+      g=${gfs%%:*}; rest=${gfs#*:}; f=${rest%%:*}; s=${rest#*:}
+      if [ "$s" -gt 0 ] && [ "$f" -gt "$need" ] && [ "$f" -gt "$best_free" ]; then best=$g; best_free=$f; fi
     done
-    if [ -n "$best" ]; then launch "$name" "$best" "$cmd"; started=1; break; fi
+    [ -n "$best" ] || continue
+    launch "$name" "$best" "$cmd"; started=$((started + 1))
+    new_list=""
+    for gfs in $free_list; do
+      g=${gfs%%:*}; rest=${gfs#*:}; f=${rest%%:*}; s=${rest#*:}
+      if [ "$g" = "$best" ]; then f=$((f - need)); s=$((s - 1)); fi
+      new_list="$new_list $g:$f:$s"
+    done
+    free_list=$new_list
   done < <(job_lines)
-  if [ "$started" = 1 ]; then sleep "$SETTLE"; else sleep "$POLL"; fi
+  if [ "$started" -gt 0 ]; then sleep "$SETTLE"; else sleep "$POLL"; fi
 done
