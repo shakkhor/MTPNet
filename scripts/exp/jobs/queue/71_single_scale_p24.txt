@@ -1,0 +1,18 @@
+# Single scale p24 on the datasets whose own patch set lacks 24, so one shared size can be compared everywhere.
+# Main setting (factorized FFN, dense attention projections, 1-layer mixer), seed 2023.
+3000|s2023_ETTm1_p24_96|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=96 bash scripts/exp/ETTm1.sh
+3000|s2023_ETTm1_p24_192|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=192 bash scripts/exp/ETTm1.sh
+3000|s2023_ETTm1_p24_336|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=336 bash scripts/exp/ETTm1.sh
+3000|s2023_ETTm1_p24_720|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=720 bash scripts/exp/ETTm1.sh
+3000|s2023_ETTm2_p24_96|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=96 bash scripts/exp/ETTm2.sh
+3000|s2023_ETTm2_p24_192|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=192 bash scripts/exp/ETTm2.sh
+3000|s2023_ETTm2_p24_336|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=336 bash scripts/exp/ETTm2.sh
+3000|s2023_ETTm2_p24_720|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=720 bash scripts/exp/ETTm2.sh
+4000|s2023_Weather_p24_96|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=96 bash scripts/exp/Weather.sh
+4000|s2023_Weather_p24_192|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=192 bash scripts/exp/Weather.sh
+4000|s2023_Weather_p24_336|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=336 bash scripts/exp/Weather.sh
+4000|s2023_Weather_p24_720|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=720 bash scripts/exp/Weather.sh
+12000|s2023_Electricity_p24_96|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=96 bash scripts/exp/Electricity.sh
+12000|s2023_Electricity_p24_192|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=192 bash scripts/exp/Electricity.sh
+12000|s2023_Electricity_p24_336|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=336 bash scripts/exp/Electricity.sh
+12000|s2023_Electricity_p24_720|ffn=factorized patch_size=24 des=p24 seeds=2023 pred_lens=720 bash scripts/exp/Electricity.sh
