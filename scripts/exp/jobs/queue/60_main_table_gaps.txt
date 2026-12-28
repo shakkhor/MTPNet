@@ -1,0 +1,43 @@
+# free MB needed | unique name | settings and script (queued.sh adds gpu=)
+# Main results table gaps (2026-12-27).
+# Traffic 3-layer mixer at H=192 and H=720, all three seeds (H=96/336 done): the rule's Traffic model.
+# Main model, seeds 2024 and 2025, on ETTh2, ETTm1, ETTm2, Exchange (seed 2023 done), so every main-table cell is a
+# 3-seed mean.
+18000|s2023_Traffic_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=192 bash scripts/exp/Traffic.sh
+18000|s2023_Traffic_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2023 pred_lens=720 bash scripts/exp/Traffic.sh
+18000|s2024_Traffic_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=192 bash scripts/exp/Traffic.sh
+18000|s2024_Traffic_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2024 pred_lens=720 bash scripts/exp/Traffic.sh
+18000|s2025_Traffic_vl3_192|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=192 bash scripts/exp/Traffic.sh
+18000|s2025_Traffic_vl3_720|ffn=factorized variate_layers=3 variate_d_model=256 variate_d_ff=512 seeds=2025 pred_lens=720 bash scripts/exp/Traffic.sh
+3000|s2024_ETTh2_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/ETTh2.sh
+3000|s2024_ETTh2_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/ETTh2.sh
+3000|s2024_ETTh2_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/ETTh2.sh
+3000|s2024_ETTh2_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/ETTh2.sh
+4000|s2024_ETTm1_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/ETTm1.sh
+4000|s2024_ETTm1_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/ETTm1.sh
+4000|s2024_ETTm1_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/ETTm1.sh
+4000|s2024_ETTm1_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/ETTm1.sh
+4000|s2024_ETTm2_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/ETTm2.sh
+4000|s2024_ETTm2_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/ETTm2.sh
+4000|s2024_ETTm2_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/ETTm2.sh
+4000|s2024_ETTm2_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/ETTm2.sh
+3000|s2024_Exchange_main_96|ffn=factorized seeds=2024 pred_lens=96 bash scripts/exp/Exchange.sh
+3000|s2024_Exchange_main_192|ffn=factorized seeds=2024 pred_lens=192 bash scripts/exp/Exchange.sh
+3000|s2024_Exchange_main_336|ffn=factorized seeds=2024 pred_lens=336 bash scripts/exp/Exchange.sh
+3000|s2024_Exchange_main_720|ffn=factorized seeds=2024 pred_lens=720 bash scripts/exp/Exchange.sh
+3000|s2025_ETTh2_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/ETTh2.sh
+3000|s2025_ETTh2_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/ETTh2.sh
+3000|s2025_ETTh2_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/ETTh2.sh
+3000|s2025_ETTh2_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/ETTh2.sh
+4000|s2025_ETTm1_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/ETTm1.sh
+4000|s2025_ETTm1_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/ETTm1.sh
+4000|s2025_ETTm1_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/ETTm1.sh
+4000|s2025_ETTm1_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/ETTm1.sh
+4000|s2025_ETTm2_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/ETTm2.sh
+4000|s2025_ETTm2_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/ETTm2.sh
+4000|s2025_ETTm2_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/ETTm2.sh
+4000|s2025_ETTm2_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/ETTm2.sh
+3000|s2025_Exchange_main_96|ffn=factorized seeds=2025 pred_lens=96 bash scripts/exp/Exchange.sh
+3000|s2025_Exchange_main_192|ffn=factorized seeds=2025 pred_lens=192 bash scripts/exp/Exchange.sh
+3000|s2025_Exchange_main_336|ffn=factorized seeds=2025 pred_lens=336 bash scripts/exp/Exchange.sh
+3000|s2025_Exchange_main_720|ffn=factorized seeds=2025 pred_lens=720 bash scripts/exp/Exchange.sh
