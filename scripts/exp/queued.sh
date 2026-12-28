@@ -5,6 +5,7 @@
 #   nohup bash scripts/exp/queued.sh > /dev/null 2>&1 &     # start (from the repo root); one instance only
 #   bash scripts/exp/queued.sh status                        # what is done, running, waiting, failed
 #   bash scripts/exp/queued.sh stop                          # stop the queue (running jobs keep going)
+#   bash scripts/exp/queued.sh retry                         # put every failed job back in the queue
 #
 # Jobs: every *.txt in $JOBS_DIR (default scripts/exp/jobs/queue), read again on every pass, so a new file or
 # line is picked up without a restart. Files are taken in name order, lines top to bottom. One job per line:
@@ -58,7 +59,7 @@ show_status() {
     case "$st" in
       done) n_done=$((n_done + 1)) ;;
       running) n_run=$((n_run + 1)); echo "running  $name (GPU $(cat "$STATE_DIR/$name.gpu" 2>/dev/null))" ;;
-      failed) n_fail=$((n_fail + 1)); echo "FAILED   $name: $(grep -E 'Error' "$LOG_DIR/$name.log" 2>/dev/null | tail -1 | cut -c1-150)" ;;
+      failed) n_fail=$((n_fail + 1)); echo "FAILED   $name: $(grep -E 'Error|not found' "$LOG_DIR/$name.log" 2>/dev/null | tail -1 | cut -c1-150)" ;;
       *) n_wait=$((n_wait + 1)) ;;
     esac
   done < <(job_lines)
@@ -68,11 +69,19 @@ show_status() {
 
 case "${1:-run}" in
   status) show_status; exit 0 ;;
+  retry)  # put every failed job back in the queue
+    for f in "$STATE_DIR"/*.status; do
+      [ -f "$f" ] && [ "$(cat "$f")" = failed ] && rm -f "$f" "${f%.status}.tries" && echo "requeued $(basename "$f" .status)"
+    done; exit 0 ;;
   stop) p=$(cat "$LOCK" 2>/dev/null); alive "$p" && kill "$p" && echo "queue stopped (jobs keep running)"; exit 0 ;;
   run) ;;
-  *) echo "usage: $0 [run|status|stop]"; exit 1 ;;
+  *) echo "usage: $0 [run|status|stop|retry]"; exit 1 ;;
 esac
 
+# jobs inherit this shell's environment: make sure python is the project's (a queue started without the venv
+# made every job exit 127, "python: command not found")
+if ! command -v python > /dev/null && [ -f .venv/bin/activate ]; then . .venv/bin/activate; fi
+if ! command -v python > /dev/null; then echo "python not found: activate the project's environment first"; exit 1; fi
 if alive "$(cat "$LOCK" 2>/dev/null)"; then echo "queue already running (pid $(cat "$LOCK"))"; exit 1; fi
 echo $$ > "$LOCK"
 trap 'rm -f "$LOCK"; log "queue stopped"; exit 0' TERM INT
@@ -109,7 +118,7 @@ reap() {
         rm -f "$STATE_DIR/$name.status"; log "retry $name (try $tries ended: ${code:-no exit code}, $(grep -oE 'OutOfMemoryError|CUDA out of memory|wandb' "$lg" | head -1))"
       fi
     else
-      echo failed > "$STATE_DIR/$name.status"; log "FAILED $name (exit $code): $(grep -E 'Error' "$lg" | tail -1 | cut -c1-200)"
+      echo failed > "$STATE_DIR/$name.status"; log "FAILED $name (exit $code): $(grep -E 'Error|not found' "$lg" | tail -1 | cut -c1-200)"
     fi
   done < <(job_lines)
 }
